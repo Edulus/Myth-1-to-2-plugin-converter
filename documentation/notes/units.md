@@ -452,6 +452,28 @@ The other reports remain unresolved; these findings constrain the next work:
   object builder needs a reliable TFL damageability rule first: neither the
   ruined animation nor the destruction projectile group predicts Magma's
   immunity consistently. TFL scenery bytes 34/36 are scale/spread, not health.
+
+  **Rule found (2 December), local fix:** TFL scenery's word at byte 32 is 0
+  on every stock tree and large stone, and nonzero on what may be wrecked:
+  bushes, grass, medium rocks and pebbles 11, barrels 31, Myrkridian teeth
+  and standard 102, world knot and godhead weak spot 205. Netgame flags and
+  balls carry small index-like values there (1-10) instead. Magma does not
+  follow it (its tree `mabt` is damageable, several bushes immune): Magma
+  set these by hand. Bungie's own Myth II port of TFL scenery does follow
+  it: mud pine, basic willow/chestnut/birch and rhi small/large stones (TFL
+  0) are immune; mud bushes, grass and small rocks (TFL 11) are not. Every
+  Myth II netgame flag and ball is immune. The satchel bit is not the cause:
+  TFL's and Bungie's satchels both carry Can Destroy Large Objects, and
+  Bungie's trees with `Is Large Object` and a normal object (`ket1`, `sht1`)
+  can be blown up in Myth II too. So `plugin._protect_indestructible_scenery`
+  points scenery with 0 there, or the netgame flag, at one immune copy of its
+  object (`baob` -> `bao0`, every modifier 0, physics kept). Stock: 60 scenery
+  tags, all the trees and big stones; barrels, bushes and medium rocks stay
+  damageable. Keep also asked for pebbles and mandrake roots to be immune;
+  in TFL most pebbles have 11, and many have a ruined sequence equal to the
+  normal one, so TFL may have "destroyed" them invisibly. Not changed; needs
+  his test of the trees first. TFL word at byte 32 may also be vitality
+  (0.04, 0.12, 0.4, 0.8 as 8.8 fixed); not carried.
 - **Healing on ground:** native Myth II healing attacks already have the same
   attack flags as the converted stock Journeyman. The custom shaman also has
   the no-firing-solution bit; changing all healing flags would be premature.

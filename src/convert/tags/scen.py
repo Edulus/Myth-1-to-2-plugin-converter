@@ -20,7 +20,9 @@ than shifted:
     40..54    sequence_indexes[6] + 1 word  60..74      51-60
 
 TFL bytes 32..44 hold six varied words with no Myth II destination -- Magma's
-ports zero everything from 54 on -- and are dropped. ``valid_netgame_scoring_type``
+ports zero everything from 54 on -- and are dropped. The first decides damage:
+0 on scenery TFL could not destroy, which `src.convert.plugin` points at an
+immune object (`is_indestructible`). ``valid_netgame_scoring_type``
 is 0xFFFF in all 141 of Magma's scenery tags; ``netgame_flag_number`` is
 per-map setup with no TFL source, and gets its majority value, 0xFFFF (56/141).
 Unused tag references become 0xFFFF ("none"), as in every Myth II tag.
@@ -58,6 +60,22 @@ REFERENCES = (
 )
 
 NONE = b"\xff\xff\xff\xff"
+
+SB_OBJECT_AT = 8
+
+# TFL's word at byte 32 (just before the scale and spread at 34/36) is 0 on
+# every stock tree and large stone and nonzero on what explosions may wreck:
+# bushes and grass 11, barrels 31, Myrkridian teeth 102, the world knot 205.
+# Myth II has no such field; `src.convert.plugin` gives a 0 an immune object.
+TFL_DAMAGE_WORD_AT = 32
+IS_NETGAME_FLAG = 1 << 3  # Bungie's netgame flags and balls are all immune
+
+
+def is_indestructible(tfl_body):
+    """Whether TFL scenery ``tfl_body`` should be immune to damage in Myth II."""
+    flags = int.from_bytes(tfl_body[0:4], "big")
+    word = int.from_bytes(tfl_body[TFL_DAMAGE_WORD_AT : TFL_DAMAGE_WORD_AT + 2], "big")
+    return word == 0 or bool(flags & IS_NETGAME_FLAG)
 
 
 def convert(body, context=None):

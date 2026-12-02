@@ -90,6 +90,22 @@ def convert(body, context=None):
     return _build(0, physics_of(body), (ONE, 0), (ONE, 0), (ONE,) * EFFECT_CHANNELS), warnings
 
 
+def basic(physics=BASIC_OBJECT_PHYSICS):
+    """A Myth II object with neutral fields: what a TFL object with ``physics`` converts to."""
+    return _build(0, physics, (ONE, 0), (ONE, 0), (ONE,) * EFFECT_CHANNELS)
+
+
+EFFECTS = slice(16, 16 + 2 * EFFECT_CHANNELS)
+
+
+def immune(sb_body):
+    """A Myth II object body with every damage-type modifier 0, so nothing
+    harms it -- how Bungie makes trees, stones and netgame flags indestructible."""
+    out = bytearray(sb_body)
+    out[EFFECTS] = bytes(EFFECTS.stop - EFFECTS.start)
+    return bytes(out)
+
+
 def for_monster(tfl_mons, physics=BASIC_OBJECT_PHYSICS):
     """A Myth II object for one monster, from its parsed TFL header."""
     effects = struct.unpack_from(f">{TFL_EFFECT_CHANNELS}h", tfl_mons.effect_modifiers)

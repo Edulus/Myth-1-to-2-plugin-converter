@@ -1,4 +1,10 @@
 [
+ {"version": "0.22", "date": "2026-12-02", "change": "Trees and large stones can no longer be blown up. The Fallen Lords marks the scenery that explosions cannot destroy, and the converter was dropping that mark. All of its scenery shares one Myth II setting for how much harm it takes, so converted trees and stones took harm like barrels. Scenery marked that way now gets its own copy of that setting, which takes no harm from anything, as Bungie's own Myth II trees and stones do. It can still be pushed about. Bushes, grass, medium rocks and barrels can still be destroyed, as in The Fallen Lords. Pebbles and mandrake roots are not changed yet.",
+  "test": [
+   "Trees and large stones: throw satchels or call the artillery on them. Do they stay standing?",
+   "Barrels, bushes and grass: can they still be blown up, as in The Fallen Lords?",
+   "Multiplayer flags and balls: do they still behave normally?"
+  ]},
  {"version": "0.21", "date": "2026-12-02", "change": "A likely fix for the Dwarven Pathfinder's artillery satchels that land without exploding. In The Fallen Lords a projectile can explode when it hits something hard enough, with a set chance. The converter copied those two settings, but Myth II also has an on/off switch for them, which The Fallen Lords never had, and the converter left it off. It is now on for every projectile that had a chance to explode this way: the artillery satchels, the dwarves' other satchels and bottles, and custom ones such as some in Sir Mauriac's Tale. Also, Alric's special (the Dispersal Dream) can now be aimed at friendly units as well as enemies, as in Magma's port.",
   "test": [
    "Dwarven Pathfinder's artillery signal grenade: do the satchels that rain down explode now?",

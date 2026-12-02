@@ -92,5 +92,44 @@ class TestMonsterObjects(unittest.TestCase):
         self.assertNotEqual(b"warr", convert_plugin._free_id(b"warr", {b"warr"}))
 
 
+class TestIndestructibleScenery(unittest.TestCase):
+    """TFL scenery with 0 at byte 32 (every stock tree and large stone) gets an
+    immune object, as Bungie's own Myth II ports of TFL trees and stones have."""
+
+    BAOB = struct.pack(">hhh", -2, 0x80, 0) + bytes(10)
+
+    def scenery(self, word, flags=0x7):
+        body = bytearray(128)
+        body[0:4] = flags.to_bytes(4, "big")
+        body[24:28] = b"baob"
+        body[32:34] = word.to_bytes(2, "big")
+        return bytes(body)
+
+    def convert(self, *scenery):
+        tags = [(b"basic object", b"obje", b"baob", self.BAOB)]
+        tags += [(name, b"scen", name[:4], body) for name, body in scenery]
+        sb, _report = convert_plugin.convert_container(reader.read_bytes(fixtures.build_tfl_mono(tags)))
+        objects = {t.tag_id: t.body for t in sb.tags if t.tag_type == b"obje"}
+        return {t.tag_id: objects[t.body[8:12]] for t in sb.tags if t.tag_type == b"scen"}
+
+    def test_a_tree_is_immune_and_a_barrel_is_not(self):
+        objects = self.convert((b"tree", self.scenery(0)), (b"barr", self.scenery(31, flags=0x2)))
+        self.assertEqual((0,) * 9, unpack(objects[b"tree"])[4])
+        self.assertEqual((0x100,) * 9, unpack(objects[b"barr"])[4])
+
+    def test_the_immune_object_keeps_the_physics(self):
+        objects = self.convert((b"tree", self.scenery(0)))
+        self.assertEqual((-2, 0x80, 0), unpack(objects[b"tree"])[1])
+
+    def test_scenery_sharing_an_object_shares_one_immune_copy(self):
+        objects = self.convert((b"tre1", self.scenery(0)), (b"tre2", self.scenery(0)), (b"bush", self.scenery(11)))
+        self.assertIs(objects[b"tre1"], objects[b"tre2"])
+        self.assertNotEqual(objects[b"tre1"], objects[b"bush"])
+
+    def test_netgame_flags_are_immune_whatever_the_word(self):
+        objects = self.convert((b"nef1", self.scenery(2, flags=0x9)))
+        self.assertEqual((0,) * 9, unpack(objects[b"nef1"])[4])
+
+
 if __name__ == "__main__":
     unittest.main()

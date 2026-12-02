@@ -34,6 +34,7 @@ from .. import (
 )
 from . import entrypoints, headers, meshrules, tags as tag_converters
 from .tags import geom as geom_converter, mode as mode_converter, obje as obje_converter
+from .tags import scen as scen_converter
 
 
 class ConversionError(ValueError):
@@ -338,6 +339,7 @@ def convert_container(mono, id_map=None, name=None, description=b"", context=Non
         )
 
     monster_objects = _give_monsters_objects(mono, converted_tags, report)
+    _protect_indestructible_scenery(mono, converted_tags, report)
     report.audit = audit_module.build(mono.tags, converted_tags, monster_objects)
 
     if len(converted_tags) > headers.INT16_MAX:
@@ -476,6 +478,83 @@ def _give_monsters_objects(mono, converted_tags, report):
             )
         )
     return built
+
+
+def _protect_indestructible_scenery(mono, converted_tags, report):
+    """Point scenery TFL could not destroy at an immune copy of its object.
+
+    TFL scenery carries a word at byte 32 that the scenery converter has no
+    place for (`tags.scen`). It is 0 on every stock tree and large stone, and
+    nonzero on what TFL let explosions wreck (barrels 31, bushes 11, the world
+    knot 205). Myth II decides damage on the object, and every TFL scenery
+    shares a physics-only object (``baob``), which converts with normal damage
+    modifiers: converted trees and stones were blown up (Keep, 22 November).
+    Bungie's own Myth II port of TFL's trees and stones (mud pine, basic
+    willow/chestnut/birch, rhi stones) uses objects with every modifier 0, as
+    does every Myth II netgame flag and ball; so these get the same.
+
+    One immune object is built per object they name, keeping its physics.
+    """
+    objects = {t.tag_id: (i, t) for i, t in enumerate(converted_tags) if t.tag_type == b"obje"}
+    taken = set(objects)
+    immune = {}
+
+    for index, source in enumerate(mono.tags):
+        if source.tag_type != b"scen" or len(source.body) != scen_converter.SIZE:
+            continue
+        converted = converted_tags[index]
+        if not scen_converter.is_indestructible(source.body):
+            continue
+        at = scen_converter.SB_OBJECT_AT
+        object_id = converted.body[at : at + 4]
+        if codec.all_on(object_id):
+            continue
+
+        if object_id not in immune:
+            original = objects.get(object_id)
+            if original is not None and len(original[1].body) == obje_converter.SB_SIZE:
+                body = obje_converter.immune(original[1].body)
+                header = original[1].header
+                name = codec.decode_string(header.name)
+            else:
+                body = obje_converter.immune(obje_converter.basic())
+                header = converted.header
+                name = codec.decode_string(object_id)
+            new_id = _free_id(object_id, taken)
+            taken.add(new_id)
+            immune[object_id] = new_id
+            name = f"{name} (indestructible)"[:31]
+            converted_tags.append(
+                reader.Tag(
+                    header=header.replace(
+                        tag_type=b"obje",
+                        tag_id=new_id,
+                        name=codec.encode_string(name, 32),
+                        identifier=len(converted_tags) + 1,
+                        tag_data_size=len(body),
+                    ),
+                    body=body,
+                )
+            )
+            report.outcomes.append(
+                TagOutcome(
+                    tag_type=b"obje",
+                    tfl_id=new_id,
+                    sb_id=new_id,
+                    name=name,
+                    status="converted",
+                    size_before=0,
+                    size_after=len(body),
+                    warnings=[
+                        f"built from obje.{codec.decode_string(object_id)} with every damage "
+                        f"modifier 0, for scenery TFL could not destroy"
+                    ],
+                )
+            )
+
+        scen_body = bytearray(converted.body)
+        scen_body[at : at + 4] = immune[object_id]
+        converted_tags[index] = reader.Tag(header=converted.header, body=bytes(scen_body))
 
 
 def _free_id(wanted, taken):
