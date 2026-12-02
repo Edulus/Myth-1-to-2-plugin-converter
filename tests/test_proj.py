@@ -21,6 +21,25 @@ def tfl_proj(**fields):
     return bytes(body)
 
 
+class TestAccelerationDetonation(unittest.TestCase):
+    def test_artillery_satchel_keeps_tfl_acceleration_detonation(self):
+        # Stock dw01: acceleration threshold 15, probability 0xf332.
+        body = tfl_proj(**{"104": struct.pack(">HH", 15, 0xf332), "96": b"dwsc"})
+        converted, _ = proj.convert(body)
+        self.assertEqual(struct.pack(">HH", 15, 0xf332), converted[100:104])
+        self.assertEqual(1, converted[223])
+        self.assertEqual(b"dwsc", converted[92:96])
+
+    def test_zero_threshold_still_allows_acceleration_detonation(self):
+        converted, _ = proj.convert(tfl_proj(**{"106": b"\x80\x00"}))
+        self.assertEqual(1, converted[223])
+
+    def test_no_detonation_probability_does_not_enable_acceleration(self):
+        # TFL padding is not a Myth II setting, even if it contains stale data.
+        converted, _ = proj.convert(tfl_proj(**{"104": b"\x00\x0f", "227": b"\xff"}))
+        self.assertEqual(0, converted[223])
+
+
 class TestLayout(unittest.TestCase):
     def test_size_is_unchanged(self):
         converted, warnings = proj.convert(tfl_proj())

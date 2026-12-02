@@ -134,6 +134,16 @@ FLAG_SHARED_BITS = 0x07FF
 TFL_VS_GIANT, TFL_PROHIBITED_VS_GIANT = 1 << 12, 1 << 13
 SB_VS_GIANT, SB_PROHIBITED_VS_GIANT = 1 << 11, 1 << 12
 
+# Myth II's attack `extra_flags`, a u16 at the end of the 64-byte attack.
+SB_EXTRA_FLAGS_AT = 60
+EXTRA_CAN_BE_USED_AGAINST_FRIENDLIES = 1
+FLAG_SPECIAL_ABILITY = 0x0080
+
+# Magma's TFL port allows friendly targeting in all five Avatara tags
+# throwing the Dispersal Dream (TFL `av2m` -> Myth II `alma`). Its Shade
+# attacks have the same main flags but keep friendly targeting disabled.
+TFL_DISPERSAL_DREAM = b"av2m"
+
 
 def convert_attack_flags(tfl_flags):
     """A TFL attack flag word as Myth II's. The random-sequences bit is dropped."""
@@ -183,6 +193,10 @@ def convert_attack(tfl_bytes):
         + EMPTY_SEQUENCE.encode()
     )
 
+    extra_flags = 0
+    if tfl.flags & FLAG_SPECIAL_ABILITY and tfl.projectile_tag == TFL_DISPERSAL_DREAM:
+        extra_flags = EXTRA_CAN_BE_USED_AGAINST_FRIENDLIES
+
     return SBAttackDef.build(
         flags=convert_attack_flags(tfl.flags),
         miss_fraction=tfl.miss_fraction,
@@ -198,7 +212,7 @@ def convert_attack(tfl_bytes):
         recovery_time_experience_delta=tfl.recovery_time_experience_delta,
         velocity_improvement_with_experience=0,  # no TFL source; new in SB
         mana_cost=0,  # no TFL source -- TFL attacks never cost mana
-        extra_flags=0,  # new SB-only bitfield (87/106 real attacks agree)
+        extra_flags=extra_flags,
     ).encode()
 
 
@@ -244,12 +258,6 @@ def convert_attacks(tfl_bytes, attack_count):
     return bytes(out)
 
 
-# Myth II's attack `extra_flags` (mythextract ``AttackExtraFlag``), a u16 at the
-# end of the 64-byte attack. TFL had nothing like it, so every converted attack
-# had 0, and an attack with 0 cannot be used on friendly units at all.
-SB_EXTRA_FLAGS_AT = 60
-EXTRA_CAN_BE_USED_AGAINST_FRIENDLIES = 1
-FLAG_SPECIAL_ABILITY = 0x0080
 DAMAGE_TYPE_HEALING = 3
 TFL_PROJECTILE_DAMAGE_AT = 108  # a TFL projectile's damage block; Myth II's is at 104
 

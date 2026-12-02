@@ -422,3 +422,48 @@ the dwarf and hero, 0x4000 and 0xc000 on the Pathfinder's two throws; Magma's
 port and Unity alike, and the only TFL attacks with flag words 0x060f, 0x060a,
 0x069a are these dwarves) were tried and reverted: not needed for the throw to
 work. They remain a candidate if a dwarf behaviour difference turns up.
+
+
+## 36. Keep's 22 November reports (investigated 30 November)
+
+Two local fixes, awaiting in-game confirmation:
+
+- **Artillery satchels:** Myth II's projectile `use_accel` bool is at byte 223
+  (`mythextract/scripts/myth_projectile.py`, `ProjFmt`). Fear's projectile
+  Physics section says this enables the acceleration detonation used in TFL.
+  The converter copied the threshold/probability but left the switch off.
+  It now enables it when the TFL probability is nonzero, including stock
+  `dw01` (threshold 15, probability `0xf332`). A zero threshold is valid and
+  must not disable a nonzero probability. This restores the documented setting;
+  whether it resolves the whole artillery report still needs a game test.
+  Magma's airstrike uses bespoke `dwas`/`dwau` projectiles with other physics,
+  and leaves this bool off, so its implementation is not a controlled test.
+- **Alric:** a special attack firing TFL's `av2m` Dispersal Dream now receives
+  Myth II's friendly-target flag. All five corresponding Avatara attacks in
+  Magma's port use it on their `alma` projectile. Shade attacks using `shma`
+  remain unchanged. Recognition happens before projectile ID remapping.
+
+The other reports remain unresolved; these findings constrain the next work:
+
+- **Scenery:** the generic converted object has vitality 1 and normal damage
+  modifiers. TFL barrels, trees and rocks share `baob`; making that object
+  immune globally would also change barrels and projectiles. Magma uses
+  separate immune objects with zero damage modifiers. A scenery-specific
+  object builder needs a reliable TFL damageability rule first: neither the
+  ruined animation nor the destruction projectile group predicts Magma's
+  immunity consistently. TFL scenery bytes 34/36 are scale/spread, not health.
+- **Healing on ground:** native Myth II healing attacks already have the same
+  attack flags as the converted stock Journeyman. The custom shaman also has
+  the no-firing-solution bit; changing all healing flags would be premature.
+- **Soulblighter:** the custom attack has five starting ammo and zero maximum,
+  but a native Myth II cannon also has starting ammo and zero maximum, so that
+  alone is not evidence of a bug. Investigate its attack/projectile chain.
+- **Water:** coverage is already copied by the mesh converter. TFL and Magma
+  media samples put the seven splash/disturbance groups at the same offsets
+  and in the same semantic order. Their broad byte differences therefore do
+  not establish a layout shift. Local particle scales, cell reflection flags,
+  and media settings need separate checks before changing them.
+
+Retest a newly converted plugin: trigger a Pathfinder artillery strike (and
+custom airstrikes), detonate ordinary satchels, and aim Alric's special at both
+friendly and enemy units. Both changes shipped in converter 0.21 on 2 December; Keep was asked to test them on Q7.

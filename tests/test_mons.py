@@ -407,8 +407,8 @@ class TestRealPluginMonsBodies(unittest.TestCase):
         for tag in unit_tags:
             converted, warnings = unit_converter.convert(tag.body)
             self.assertEqual(
-                mons.UnitTag.size, len(converted),
-                f"unit.{codec.decode_string(tag.tag_id)} wrong output size",
+                tag.body, converted,
+                f"unit.{codec.decode_string(tag.tag_id)} changed without an ID map",
             )
             self.assertEqual([], warnings, f"unit.{codec.decode_string(tag.tag_id)}: {warnings}")
 
@@ -476,9 +476,9 @@ class TestAttackFlags(unittest.TestCase):
     """TFL's attack flag word is not Myth II's: TFL has a "choose sequences
     randomly" bit at 11 that Myth II lacks, so its giant bits sit one place lower."""
 
-    def attack(self, flags):
+    def attack(self, flags, projectile=b"proj"):
         import struct
-        body = struct.pack(">HH4s11h", 0, flags, b"proj", 0, 0, 3, 1, 0, 0, 0, 0, 4, 5, 0) + bytes(2)
+        body = struct.pack(">HH4s11h", 0, flags, projectile, 0, 0, 3, 1, 0, 0, 0, 0, 4, 5, 0) + bytes(2)
         return mons.SBAttackDef.unpack(mons.convert_attack(body))
 
     def test_vs_giant_stays_vs_giant(self):
@@ -493,6 +493,15 @@ class TestAttackFlags(unittest.TestCase):
 
     def test_the_low_bits_are_kept(self):
         self.assertEqual(0x0700, self.attack(0x0700).flags)
+
+    def test_the_dispersal_dream_special_ability_may_also_target_friends(self):
+        attack = self.attack(0x0192, b"av2m")
+        self.assertEqual(0x0192, attack.flags)
+        self.assertEqual(mons.EXTRA_CAN_BE_USED_AGAINST_FRIENDLIES, attack.extra_flags)
+
+    def test_similar_attacks_keep_their_original_targeting(self):
+        self.assertEqual(0, self.attack(0x0192, b"shma").extra_flags)
+        self.assertEqual(0, self.attack(0x0112, b"av2m").extra_flags)
 
     def test_the_forest_giant_ends_up_like_bungies(self):
         """First attack giants-only, second not against giants: 0xb00 and 0x1300

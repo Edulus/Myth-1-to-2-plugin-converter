@@ -30,6 +30,11 @@ The differences, all mechanical:
 
 What remains different after that is Magma's own editing, not format: renamed
 objects and contrails, retuned accelerations, bloody flags added.
+
+Myth II also adds ``use_accel`` at byte 223. A nonzero TFL acceleration
+detonation probability enables it, preserving acceleration-triggered explosions
+(Fear, projectile Physics / Use Acceleration Values). Without it the copied
+threshold and probability are inactive; this includes the artillery satchel.
 """
 
 from ... import codec
@@ -42,6 +47,12 @@ SIZE = 256
 TFL_ONLY = slice(76, 80)
 
 TFL_DEBRIS_FLAG = 1 << 1  # Myth II reads this bit as IS_GUIDED
+
+# Myth II gates the acceleration detonation fields behind this new bool.
+# Fear's projectile Physics section explicitly describes it as restoring TFL
+# behaviour. TFL has no switch: a nonzero probability enables the mechanism.
+SB_ACCELERATION_FRACTION_AT = 102
+SB_USE_ACCEL_AT = 223
 
 # Myth II offsets of the projectile's tag references, with the type each
 # names (mythextract myth_projectile.ProjFmt).
@@ -84,6 +95,8 @@ def convert(body, context=None):
 
     flags = int.from_bytes(out[0:4], "big") & ~TFL_DEBRIS_FLAG
     out[0:4] = flags.to_bytes(4, "big")
+
+    out[SB_USE_ACCEL_AT] = int(any(out[SB_ACCELERATION_FRACTION_AT : SB_ACCELERATION_FRACTION_AT + 2]))
 
     for offset, tag_type in REFERENCES:
         value = bytes(out[offset : offset + 4])

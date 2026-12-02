@@ -1,11 +1,14 @@
 # What we are working on, shown near the top of the home page. Update it as
 # items move along; finished work goes into web/convert/changes.json instead.
-updated = "2026-11-23"
+updated = "2026-12-02"
 
 [[group]]
-title = "Please test now (converter 0.20)"
+title = "Please test now (converter 0.21)"
 items = [
-  "First, check your version. Since 0.20 a converted plugin's name ends with the converter version, for example “nz40 v2 for M2 v0.20”. Convert your map again on the Convert a plugin page, delete or move out older copies of it, and give the full name with its version when you report.",
+  "First, check your version. A converted plugin's name ends with the converter version, for example “nz40 v2 for M2 v0.21”. Convert your map again on the Convert a plugin page, delete or move out older copies of it, and give the full name with its version when you report.",
+  "Dwarven Pathfinder's artillery signal grenade (0.21): do the satchels that rain down explode now? Other air strikes too, such as the Bow of Hellfire on Mazzarin's Demise.",
+  "Ordinary dwarf satchels and bottles (0.21): do they still behave as in The Fallen Lords, or does anything now explode too early?",
+  "alricvso (0.21): can Alric's special be used on friendly units as well as enemies?",
   "Dwarven Pathfinders: do their bottle throws land where you click, uphill too? Keep confirmed this for Dwarf Heroes on 0.19.",
   "Forest Giant and Old Growth Forest Giant pieces: after being hit, are they teal like the Yearling's? Does The Fallen Lords itself show teal there? (reported, cause found)",
   "Do units look the right size, for example next to the Butcher's shop on Crow's Bridge? Keep is measuring this; heroes may be a little tall.",
@@ -31,9 +34,9 @@ items = [
   "Dwarf Heroes now throw uphill and land on the clicked spot (fixed in 0.19, confirmed by Keep; it also fixed alricvso's Smurfa).",
   "Shadowmines (Light, Dark, Dark Plus, Champions) in Sir Mauriac's Tale do not load: Myth II rejects one small picture in the mushroom scenery, and the game can crash afterwards. Cause found, fix not yet.",
   "Scenery that should not break, such as trees, rocks, pebbles and mandrake roots, can be blown up (Keep, 0.19). Explosions should only push it about.",
-  "Dwarven Pathfinder's artillery signal grenade: the satchels that rain down do not explode (Keep, 0.19). The same mechanism is behind other air strikes, such as the Bow of Hellfire on Mazzarin's Demise.",
+  "Dwarven Pathfinder's artillery signal grenade: the satchels that rain down did not explode (Keep, 0.19). Likely fixed in 0.21: Myth II's switch for exploding on impact was left off. Please test.",
   "Heals: a special ability used on bare ground wastes a mandrake root (Keep, 0.19; Journeymen, Heron Guards, alricvso's shaman). Bungie's own Journeyman shows how Myth II prevents this.",
-  "alricvso: Soulblighter's ranged attack does not work at all, and Alric's special should work on friend and foe as in The Fallen Lords (Keep, 0.19).",
+  "alricvso: Soulblighter's ranged attack does not work at all (Keep, 0.19). Alric's special should work on friend and foe as in The Fallen Lords: likely fixed in 0.21, please test.",
   "Water: units passing through it make no ripples and show no reflection (Keep, 0.19). Likely tied to the water tag that is still in The Fallen Lords' format.",
   "Yearling death pieces turn bright teal after being hit (Keep, 0.18). The cause is found: a hit piece throws a stone chunk drawn in the trow's teal colours, and nothing recolours it for forest giants. Which fix is right depends on what The Fallen Lords itself showed, so we are asking before changing anything.",
   "High-resolution units and detail textures (Keep, 19 November): not researched yet. Twice Born Edition and IronDuke's Iron TagSet (high-resolution units) and Jon God's Detail Texture Megapack (detail textures) look like the place to start. If you know how they work, please tell us in Q10.",

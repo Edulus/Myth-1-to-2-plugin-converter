@@ -1,4 +1,11 @@
 [
+ {"version": "0.21", "date": "2026-12-02", "change": "A likely fix for the Dwarven Pathfinder's artillery satchels that land without exploding. In The Fallen Lords a projectile can explode when it hits something hard enough, with a set chance. The converter copied those two settings, but Myth II also has an on/off switch for them, which The Fallen Lords never had, and the converter left it off. It is now on for every projectile that had a chance to explode this way: the artillery satchels, the dwarves' other satchels and bottles, and custom ones such as some in Sir Mauriac's Tale. Also, Alric's special (the Dispersal Dream) can now be aimed at friendly units as well as enemies, as in Magma's port.",
+  "test": [
+   "Dwarven Pathfinder's artillery signal grenade: do the satchels that rain down explode now?",
+   "Other air strikes that rain satchels or fire, for example the Bow of Hellfire on Mazzarin's Demise: do they explode?",
+   "Ordinary dwarf satchels and bottles: do they behave as in The Fallen Lords, or does anything now explode too early?",
+   "alricvso: can Alric's special be used on friendly units as well as enemies?"
+  ]},
  {"version": "0.20", "date": "2026-11-23", "change": "A converted plugin's name now ends with the converter version that made it, for example “nz40 v2 for M2 v0.20”, so you can see in Myth II's own lists which version you are playing. Nothing else in the conversion changed. Keep confirmed the 0.19 fix: Dwarf Heroes now throw uphill and land on the clicked spot.",
   "test": [
    "Convert a map again: does its name in Myth II end with v0.20? Delete or move out older copies of the same map first.",
