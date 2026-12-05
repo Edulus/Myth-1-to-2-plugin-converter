@@ -109,8 +109,16 @@ class TestCollection(unittest.TestCase):
         self.assertEqual(bytes(32), self.out[DATA : DATA + 32])
         self.assertEqual(self.body[DATA : DATA + 32], self.out[DATA + 32 : DATA + 64], "colour table")
         self.assertEqual([], self.warnings)
-        self.assertEqual(struct.unpack_from(">I", self.body, 252)[0] + 32,
-                         struct.unpack_from(">I", self.out, 252)[0])
+        self.assertEqual(len(self.out) - DATA, struct.unpack_from(">I", self.out, 252)[0])
+
+    def test_a_data_size_stored_short_is_written_as_the_real_size(self):
+        """Six of Sir Mauriac's collections store data_size short, leaving
+        bitmaps past it; Myth II rejected mush's bitmap 29 and Shadowmines
+        did not load."""
+        body = bytearray(self.body)
+        struct.pack_into(">I", body, 252, struct.unpack_from(">I", body, 252)[0] - 40)
+        out, _ = collection.convert(bytes(body))
+        self.assertEqual(len(out) - DATA, struct.unpack_from(">I", out, 252)[0])
 
     def test_section_offsets_move_and_empty_ones_are_zero(self):
         self.assertEqual((1, 32, 32, 0), self.section(0))

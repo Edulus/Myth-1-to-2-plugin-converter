@@ -1,4 +1,9 @@
 [
+ {"version": "0.23", "date": "2026-12-04", "change": "A likely fix for the Shadowmines levels in Sir Mauriac's Tale (Light, Dark, Dark Plus, Champions), which did not load and could crash Myth II. Every picture collection says how much data it holds. Some of Sir Mauriac's say less than they really hold, so their last pictures lay past the stated end, and Myth II rejected one of the mushroom pictures as invalid. The Fallen Lords did not mind; Myth II does. The converter now writes the real size. Six of Sir Mauriac's collections were affected, the mushrooms among them. Nothing else in the conversion changed.",
+  "test": [
+   "Sir Mauriac's Tale: do Shadowmines (Light), (Dark), (Dark Plus) and (Champions) load and play now? Are the mushrooms drawn?",
+   "Any other Sir Mauriac level that used to fail to load or crash: does it load now?"
+  ]},
  {"version": "0.22", "date": "2026-12-02", "change": "Trees and large stones can no longer be blown up. The Fallen Lords marks the scenery that explosions cannot destroy, and the converter was dropping that mark. All of its scenery shares one Myth II setting for how much harm it takes, so converted trees and stones took harm like barrels. Scenery marked that way now gets its own copy of that setting, which takes no harm from anything, as Bungie's own Myth II trees and stones do. It can still be pushed about. Bushes, grass, medium rocks and barrels can still be destroyed, as in The Fallen Lords. Pebbles and mandrake roots are not changed yet.",
   "test": [
    "Trees and large stones: throw satchels or call the artillery on them. Do they stay standing?",

@@ -11,7 +11,16 @@ the stock TFL tags and `Magma - The Fallen Lords v1.9` (documentation/notes/stoc
   stamp, not engine data; zeros are written here. Every section offset in the
   header moves 32 later (an empty section's offset is 0), as do the offsets in
   each bitmap reference and sequence reference, which count from the start of
-  the data block too. ``data_size`` grows by 32.
+  the data block too.
+* **``data_size`` is written as the real size of the data block** (the body
+  less its 320-byte header), not copied. Some TFL tools stored it short: six
+  of *Sir Mauriac's Tale*'s collections (``mush``, ``mus2``, ``brnp``,
+  ``ftsh``, ``FXom``, ``rkpg``) have bitmaps lying past their stored size,
+  which no collection in Bungie's tags (424), Magma's port (259) or the stock
+  TFL tags (30) does. Myth II rejects such a bitmap -- "invalid bitmap data
+  for bitmap ... (index 29) of mush", then a crash -- and so the Shadowmines
+  levels did not load. Magma's port of the same collection (``mfsn``, with
+  identical bitmaps 24-30) stores the real size, as 258 of Magma's 259 do.
 * **TFL saved runtime memory addresses into its files; Myth II stores zeros.**
   The header's section pointers, bitmap and sequence references' runtime words,
   each bitmap's metadata after ``encoding``, and the bitmap's row address table
@@ -66,7 +75,6 @@ def convert(body, context=None):
             f"header; left unconverted"
         ]
 
-    data_size = _u32(body, DATA_SIZE_AT)
     sections = [struct.unpack_from(">3I", body, SECTION_AT + 16 * k) for k in range(SECTIONS)]
     for count, offset, size in sections:
         if (count or size) and HEADER_SIZE + offset + size > len(body):
@@ -81,7 +89,7 @@ def convert(body, context=None):
         at = SECTION_AT + 16 * k
         struct.pack_into(">I", out, at + 4, offset + INSERTED if (count or size) else 0)
         struct.pack_into(">I", out, at + 12, 0)
-    struct.pack_into(">I", out, DATA_SIZE_AT, data_size + INSERTED)
+    struct.pack_into(">I", out, DATA_SIZE_AT, len(out) - HEADER_SIZE)
 
     data = HEADER_SIZE + INSERTED
     for kind in (BITMAP_REFS, SEQUENCE_REFS):

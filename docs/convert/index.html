@@ -29,18 +29,18 @@
 
 <main class="wrap">
 
-<p class="gist"><strong>Updated 2 December 2026:</strong> this page offers converter 0.22. The list below says what changed in each version; what Keep has confirmed in the game is on the <a href="../index.html">home page</a>.</p>
+<p class="gist"><strong>Updated 4 December 2026:</strong> this page offers converter 0.23. The list below says what changed in each version; what Keep has confirmed in the game is on the <a href="../index.html">home page</a>.</p>
 <section class="release" aria-labelledby="release">
-<h2 id="release">Version 0.22 &middot; built 2 December 2026</h2>
+<h2 id="release">Version 0.23 &middot; built 4 December 2026</h2>
 <h3>Please test next</h3>
 <ul>
-<li>Trees and large stones: throw satchels or call the artillery on them. Do they stay standing?</li>
-<li>Barrels, bushes and grass: can they still be blown up, as in The Fallen Lords?</li>
-<li>Multiplayer flags and balls: do they still behave normally?</li>
+<li>Sir Mauriac&#x27;s Tale: do Shadowmines (Light), (Dark), (Dark Plus) and (Champions) load and play now? Are the mushrooms drawn?</li>
+<li>Any other Sir Mauriac level that used to fail to load or crash: does it load now?</li>
 </ul>
 <p>Report what you find in <a href="../q/7.html">Q7: feature and bug reports</a>, with the version number.</p>
 <h3>What changed</h3>
 <ul class="changes">
+<li><strong>0.23</strong> (4 December 2026): A likely fix for the Shadowmines levels in Sir Mauriac&#x27;s Tale (Light, Dark, Dark Plus, Champions), which did not load and could crash Myth II. Every picture collection says how much data it holds. Some of Sir Mauriac&#x27;s say less than they really hold, so their last pictures lay past the stated end, and Myth II rejected one of the mushroom pictures as invalid. The Fallen Lords did not mind; Myth II does. The converter now writes the real size. Six of Sir Mauriac&#x27;s collections were affected, the mushrooms among them. Nothing else in the conversion changed.</li>
 <li><strong>0.22</strong> (2 December 2026): Trees and large stones can no longer be blown up. The Fallen Lords marks the scenery that explosions cannot destroy, and the converter was dropping that mark. All of its scenery shares one Myth II setting for how much harm it takes, so converted trees and stones took harm like barrels. Scenery marked that way now gets its own copy of that setting, which takes no harm from anything, as Bungie&#x27;s own Myth II trees and stones do. It can still be pushed about. Bushes, grass, medium rocks and barrels can still be destroyed, as in The Fallen Lords. Pebbles and mandrake roots are not changed yet.</li>
 <li><strong>0.21</strong> (2 December 2026): A likely fix for the Dwarven Pathfinder&#x27;s artillery satchels that land without exploding. In The Fallen Lords a projectile can explode when it hits something hard enough, with a set chance. The converter copied those two settings, but Myth II also has an on/off switch for them, which The Fallen Lords never had, and the converter left it off. It is now on for every projectile that had a chance to explode this way: the artillery satchels, the dwarves&#x27; other satchels and bottles, and custom ones such as some in Sir Mauriac&#x27;s Tale. Also, Alric&#x27;s special (the Dispersal Dream) can now be aimed at friendly units as well as enemies, as in Magma&#x27;s port.</li>
 <li><strong>0.20</strong> (23 November 2026): A converted plugin&#x27;s name now ends with the converter version that made it, for example “nz40 v2 for M2 v0.20”, so you can see in Myth II&#x27;s own lists which version you are playing. Nothing else in the conversion changed. Keep confirmed the 0.19 fix: Dwarf Heroes now throw uphill and land on the clicked spot.</li>
@@ -65,7 +65,7 @@
 <li><strong>0.1</strong> (26 October 2026): First beta: convert a plugin in your browser.</li>
 </ul>
 </section>
-<div id="converter" data-worker="worker.js?v=ea18ff586acf" data-code="converter.zip?v=645a87af07dc" data-manifest="stock/manifest.json?v=d37fb8c0bb01" data-api="https://keep-comments.edyersh.workers.dev" data-version="0.22">
+<div id="converter" data-worker="worker.js?v=ea18ff586acf" data-code="converter.zip?v=e89a6c8c8536" data-manifest="stock/manifest.json?v=d37fb8c0bb01" data-api="https://keep-comments.edyersh.workers.dev" data-version="0.23">
 <p class="intro">Turn a <em>Myth: The Fallen Lords</em> plugin into one that <em>Myth II: Soulblighter</em> 1.8.5 can play. It runs entirely in this browser tab: <strong>your file is not uploaded anywhere.</strong> Only the plugin's name, its number of levels, the converter version and the date are added to the public list further down, and only while the box below stays ticked. Untick it to keep your conversion off the list.</p>
 <label class="share"><input type="checkbox" id="share" checked> Add this plugin's name to the public list of converted maps</label>
 <label class="drop" id="drop"><input type="file" id="pick" accept=".gor,.GOR">

@@ -477,6 +477,19 @@ The other reports remain unresolved; these findings constrain the next work:
 - **Healing on ground:** native Myth II healing attacks already have the same
   attack flags as the converted stock Journeyman. The custom shaman also has
   the no-firing-solution bit; changing all healing flags would be premature.
+  Compared in full on 3 December, Bungie's Journeyman `jom1` (Magma reuses it
+  unchanged) against the converted stock `sham`: the heal attacks match in
+  flags (0x0290), extra flags (can target friendlies), repetitions,
+  sequences and recovery; only range differs (819 vs 717). The heal
+  projectiles (`johg` vs `jo#2`) match in flags (0x2000, melee), damage and
+  everything that could gate firing; `detonation_velocity` differs (0 vs 61),
+  but that is a world distance Bungie usually halved (61 -> 31 on `joss`,
+  `bess`, `ghcs`), as it halved the Journeyman's warning, critical,
+  activation and longest-range distances. Unit-level differences:
+  `monster_class` 0 melee vs TFL's 3 special (Fear: "not really used"), and
+  `use_attack_frequency` 0 vs 1. No data difference is a clear cause, so the
+  next step is to confirm in game that Bungie's own Journeyman does not spend
+  a root on bare ground before changing anything.
 - **Soulblighter:** the custom attack has five starting ammo and zero maximum,
   but a native Myth II cannon also has starting ammo and zero maximum, so that
   alone is not evidence of a bug. Investigate its attack/projectile chain.
