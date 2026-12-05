@@ -40,9 +40,9 @@ COMMENTS_API = "https://keep-comments.edyersh.workers.dev"
 # A converted plugin offered as a GitHub Release asset (the zip is too big for Pages).
 DOWNLOAD_ZIP = "Sir-Mauriac-Tale-for-Myth-II.zip"
 DOWNLOAD_URL = f"{REPO_URL}/releases/download/sir-mauriac-sb-1/{DOWNLOAD_ZIP}"
-DOWNLOAD_SHA256 = "845185035ed515f47e177de9eb9274864d429983391e6379106356a84890876d"
+DOWNLOAD_SHA256 = "c4874768678e944056dc5a1edee39a682bb8698aa7104063eb2674d3e939ca3d"
 DOWNLOAD_MB = 222
-DOWNLOAD_VERSION = "0.22"
+DOWNLOAD_VERSION = "0.23"
 
 # ---------------------------------------------------------------------------
 # Content: site/content/*.toml. Read as UTF-8 with Unix line endings, so a CRLF
