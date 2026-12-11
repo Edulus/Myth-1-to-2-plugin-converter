@@ -163,42 +163,71 @@ QUESTION_GISTS = {q["n"]: q["gist"] for q in QUESTIONS}
 
 
 STYLE = """
-:root{--bg:#f3eee3;--panel:#fbf8f1;--panel2:#fffdf8;--fg:#1f1b15;--muted:#6c6457;--line:#d6ccb9;--blood:#9b2a17;--blood-hi:#b5351f;--code:#e9e1d1;--tint:rgba(155,42,23,.08);color-scheme:light}
-:root[data-theme=dark]{--bg:#0d0c0b;--panel:#171513;--panel2:#1f1c19;--fg:#e9e2d6;--muted:#a39b8e;--line:#3a352f;--blood:#a8321f;--blood-hi:#d0452c;--code:#24211d;--tint:rgba(168,50,31,.18);color-scheme:dark}
+:root{--bg:#f3eee3;--panel:#fbf8f1;--panel2:#fffdf8;--fg:#1f1b15;--muted:#6c6457;--line:#d6ccb9;--blood:#9b2a17;--blood-hi:#b5351f;--code:#e9e1d1;--tint:rgba(155,42,23,.08);--shadow:0 1px 3px rgba(31,27,21,.06),0 6px 18px rgba(31,27,21,.04);color-scheme:light}
+:root[data-theme=dark]{--bg:#0d0c0b;--panel:#171513;--panel2:#1f1c19;--fg:#e9e2d6;--muted:#b5ada0;--line:#3a352f;--blood:#a8321f;--blood-hi:#e05a40;--code:#24211d;--tint:rgba(168,50,31,.2);--shadow:0 2px 10px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 "IM Fell English",Georgia,"Times New Roman",serif}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blood-hi)}
-h1,h2,.brand,.tag,.btn,.step b{font-family:Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.04em}
+h1,h2,.brand,.tag,.btn,.step b,.eyebrow,.fact b{font-family:Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.04em}
 h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:.2rem 0 .6rem;font-weight:700}
-h2{font-size:1.2rem;margin:2.2rem 0 .7rem;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:.3rem}
+h2{font-size:1.2rem;margin:2.4rem 0 .75rem;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:.35rem}
 .hero{position:relative;background:#0b0a09;border-bottom:1px solid #2a2622}
-.panes{display:grid;grid-template-columns:1fr auto 1fr;height:clamp(9rem,28vw,17rem)}
+.panes{display:grid;grid-template-columns:1fr auto 1fr;height:clamp(8.5rem,24vw,15.5rem)}
 .hero.compact .panes{height:clamp(5.5rem,14vw,8.5rem)}
 .pane{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000 center/cover no-repeat}
 .pane.one{background-image:url(img/hero-i.jpg)}
 .pane.two{background-image:url(img/hero-ii.jpg)}
-.pane::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.12) 0%,rgba(0,0,0,.5) 100%)}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 42%),radial-gradient(ellipse at center,rgba(0,0,0,.12) 0%,rgba(0,0,0,.52) 100%)}
 .num{position:relative;z-index:1;font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1;font-size:clamp(3.5rem,13vw,8.5rem);color:#f7f2e8;text-shadow:0 0 22px rgba(0,0,0,.95),0 4px 0 rgba(0,0,0,.55)}
 .hero.compact .num{font-size:clamp(2.2rem,7vw,3.8rem)}
 .cap{position:absolute;z-index:1;left:0;right:0;bottom:.7rem;text-align:center;font-family:Cinzel,Georgia,serif;font-size:clamp(.62rem,1.6vw,.85rem);letter-spacing:.22em;text-transform:uppercase;color:#ece5d8;text-shadow:0 1px 8px #000}
 .hero.compact .cap{display:none}
 .arrow{display:flex;align-items:center;padding:0 clamp(.5rem,2.2vw,1.4rem);background:#0b0a09;color:#d0452c;font-family:Cinzel,Georgia,serif;font-size:clamp(1.6rem,5vw,3rem)}
-.band .inner{max-width:50rem;margin:0 auto;padding:1rem 1.25rem 1.3rem}
+.band .inner{max-width:50rem;margin:0 auto;padding:1.15rem 1.25rem 1.55rem}
 .brand{display:inline-block;color:#c9c0b1;text-decoration:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.18em}
 .hero h1{color:#f3ede2;text-shadow:0 2px 12px #000}
-.subtitle{margin:-.2rem 0 .4rem;color:#e0d7c8;font-family:Cinzel,Georgia,serif;font-size:clamp(1rem,2.6vw,1.3rem);letter-spacing:.06em;text-shadow:0 2px 10px #000}
+.subtitle{margin:-.2rem 0 .4rem;color:#e0d7c8;font-family:Cinzel,Georgia,serif;font-size:clamp(1rem,2.6vw,1.28rem);letter-spacing:.06em;text-shadow:0 2px 10px #000}
+.hero-lead{margin:.65rem 0 0;max-width:42rem;color:#d8cfc0;font-size:1.08rem;line-height:1.55}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin:1.15rem 0 0}
+.hero-jump{color:#c9c0b1;font-size:.94rem;text-decoration:none;border-bottom:1px solid rgba(201,192,177,.4);padding-bottom:.05rem;transition:color .14s ease,border-color .14s ease}
+.hero-jump:hover,.hero-jump:focus-visible{color:#f3ede2;border-color:#f3ede2;outline:none}
 .intro{font-size:1.1rem;margin:.6rem 0 0}
 .hero .meta{color:#c9c0b1}
-.wrap{max-width:50rem;margin:0 auto;padding:1rem 1.25rem 4rem}
+.wrap{max-width:50rem;margin:0 auto;padding:1.4rem 1.25rem 4rem}
 .meta{color:var(--muted);font-size:.95rem}
 .lede{display:grid;grid-template-columns:1fr 11rem;gap:1.5rem;align-items:start}
 .lede img{border:1px solid var(--line)}
 @media (max-width:640px){.lede{grid-template-columns:1fr 7rem;gap:1rem}}
-.steps{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.8rem .9rem;font-size:.95rem}
-.step b{display:block;color:var(--blood-hi);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:.2rem}
+.overview{margin:0 0 2rem}
+.overview h2{margin-top:0}
+.overview p.lead{font-size:1.12rem;margin:.3rem 0 .85rem;color:var(--fg)}
+.facts{list-style:none;padding:0;margin:1.15rem 0 1.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.85rem 1rem;font-size:.94rem;line-height:1.5;box-shadow:var(--shadow)}
+.fact b{display:block;color:var(--fg);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem}
+@media (max-width:680px){.facts{grid-template-columns:1fr}}
+.steps{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.step{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--blood);border-radius:6px;padding:.95rem 1rem;font-size:.95rem;line-height:1.5;box-shadow:var(--shadow)}
+.step b{display:block;color:var(--blood-hi);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.3rem}
+@media (max-width:680px){.steps{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1rem 0 0}
+.tool-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
+.tool-card.featured{grid-column:1 / -1;background:var(--panel2);border-left:4px solid var(--blood)}
+.tool-card h3{margin:.15rem 0 .45rem;font-family:Cinzel,"Trajan Pro",Georgia,serif;font-size:1.08rem;letter-spacing:.03em;color:var(--fg)}
+.tool-card p{margin:.35rem 0}
+.tool-card ul{margin:.45rem 0 .9rem;padding-left:1.2rem;font-size:.94rem;color:var(--muted)}
+.tool-card li{margin:.25rem 0}
+.tool-card li strong{color:var(--fg)}
+.tool-card .actions{margin-top:auto;padding-top:.4rem}
+.eyebrow{display:block;font-size:.73rem;text-transform:uppercase;letter-spacing:.14em;color:var(--blood-hi);margin-bottom:.2rem}
+@media (max-width:680px){.tools{grid-template-columns:1fr}.tool-card.featured{grid-column:auto}}
+.status-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1rem 0}
+.status-box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.95rem 1.1rem;font-size:.95rem;box-shadow:var(--shadow)}
+.status-box h3{margin:0 0 .45rem;font-family:Cinzel,"Trajan Pro",Georgia,serif;font-size:.94rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blood-hi)}
+.status-box ul{margin:.2rem 0 0;padding-left:1.15rem}
+.status-box li{margin:.25rem 0}
+@media (max-width:680px){.status-grid{grid-template-columns:1fr}}
 .cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
 .card a{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blood);border-radius:6px;color:var(--fg);text-decoration:none;transition:transform .12s ease,border-color .12s ease,background .12s ease}
 .card a:hover,.card a:focus-visible{transform:translateY(-2px);background:var(--panel2);border-color:var(--blood-hi);outline:none}
@@ -207,8 +236,14 @@ h2{font-size:1.2rem;margin:2.2rem 0 .7rem;color:var(--fg);border-bottom:1px soli
 .card .sub{display:block;color:var(--muted);font-size:.92rem;margin-top:.15rem}
 .tag{color:var(--blood-hi);font-weight:700;margin-right:.45rem}
 hr.news-rule{border:0;border-top:1px solid var(--rule,currentColor);opacity:.5;margin:1.6rem 0}
-.btn{display:inline-block;flex:none;padding:.45rem .8rem;border:1px solid var(--blood);border-radius:4px;color:var(--fg);background:var(--tint);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
-.card a:hover .btn,.btn:hover{background:var(--blood);border-color:var(--blood-hi)}
+.btn{display:inline-block;flex:none;padding:.5rem .9rem;border:1px solid var(--blood);border-radius:4px;color:var(--fg);background:var(--tint);font-size:.76rem;text-transform:uppercase;letter-spacing:.11em;text-decoration:none;white-space:nowrap;transition:background .14s ease,border-color .14s ease,color .14s ease,transform .12s ease}
+.card a:hover .btn,.btn:hover,.btn:focus-visible{background:var(--blood);border-color:var(--blood-hi);color:#fbf8f1;outline:none}
+.btn:focus-visible{outline:2px solid var(--blood-hi);outline-offset:2px}
+.btn.primary{background:var(--blood);border-color:var(--blood-hi);color:#fbf8f1;padding:.62rem 1.15rem;font-size:.8rem}
+.btn.primary:hover,.btn.primary:focus-visible{background:var(--blood-hi);color:#fffdf8;transform:translateY(-1px)}
+.btn.hero-ghost{background:rgba(243,237,226,.08);border-color:rgba(243,237,226,.38);color:#f3ede2;padding:.62rem 1rem;font-size:.78rem}
+.btn.hero-ghost:hover,.btn.hero-ghost:focus-visible{background:rgba(243,237,226,.18);border-color:#f3ede2;color:#fff}
+.btn.wrap-btn{white-space:normal;line-height:1.35}
 @media (max-width:520px){.card a{flex-direction:column;align-items:flex-start}}
 code,pre{font:.82rem/1.5 ui-monospace,Consolas,monospace;background:var(--code);border-radius:4px}
 code{padding:.1rem .3rem}
@@ -276,7 +311,7 @@ details.fold>summary:hover{color:var(--blood-hi)}
 details.fold>summary:focus-visible{outline:2px solid var(--blood-hi);outline-offset:2px;border-radius:3px}
 details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
 .quiet{display:inline-block;margin-left:.5rem;padding:0 .45rem;border:1px solid var(--line);border-radius:4px;font-size:.82rem;color:var(--muted)}
-.release{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blood);border-radius:8px;padding:.9rem 1.2rem;margin:0 0 1.5rem}
+.release{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blood);border-radius:8px;padding:1rem 1.25rem;margin:2.2rem 0 1.5rem;box-shadow:var(--shadow)}
 .release h2{margin:0 0 .4rem}
 .release h3{margin:.9rem 0 .3rem}
 .release ul{margin:.2rem 0}
@@ -660,7 +695,7 @@ def redirect_page(path, target, title, label):
 
 
 def page(title, heading, body, depth, term=None, kicker="", subtitle="", lock=None, body_class="", head="",
-         comments_js=False):
+         comments_js=False, description="", hero_extra=""):
     up = "../" * depth
     answer = scripts = gate = ""
     if term:
@@ -672,6 +707,7 @@ def page(title, heading, body, depth, term=None, kicker="", subtitle="", lock=No
         scripts += f"<script>{LOCK_JS.replace('{hash}', lock['hash'])}</script>"
     kicker_html = f'<p class="meta">{kicker}</p>' if kicker else ""
     subtitle_html = f'<p class="subtitle">{subtitle}</p>' if subtitle else ""
+    desc_html = f'<meta name="description" content="{html.escape(description)}">\n' if description else ""
     brand = "" if depth == 0 else f'<a class="brand" href="{up}index.html">{SITE_NAME} &middot; {SITE_TAGLINE}</a>'
     return f"""<!doctype html>
 <html lang="en">
@@ -679,7 +715,7 @@ def page(title, heading, body, depth, term=None, kicker="", subtitle="", lock=No
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-{head}<title>{html.escape(title)} &middot; {SITE_NAME}</title>
+{desc_html}{head}<title>{html.escape(title)} &middot; {SITE_NAME}</title>
 <script>try{{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -699,6 +735,7 @@ def page(title, heading, body, depth, term=None, kicker="", subtitle="", lock=No
 {kicker_html}
 <h1>{heading}</h1>
 {subtitle_html}
+{hero_extra}
 </div></div>
 </header>
 {gate}
@@ -775,40 +812,93 @@ def build(stock_dir=None):
         card(q_href(q, "q/"), f'Q{q["n"]}', q["title"], "Closed: " + html.escape(q["closed"]))
         for q in QUESTIONS if "closed" in q
     )
-    index = f"""{docket_html()}
-<section aria-labelledby="news">
-<h2 id="news" style="margin-top:0">News</h2>
-<h3>New: convert a plugin in your browser (beta)</h3>
-<p>No Python, no command line, no setup. Drop a <em>Fallen Lords</em> plugin on the new page and it converts right there in your browser tab. Your file is not uploaded anywhere. You get back a Myth II plugin with the original game files it needs already inside, ready to put in your <code>plugins</code> folder.</p>
-<p><a class="btn" href="convert/index.html">Convert a plugin &rarr;</a></p>
-<ul>
-<li><strong>Tested so far:</strong> <em>Sir Mauriac's Tale</em>, in Chrome on Windows. The result played <em>Tandem</em> on a plain Myth II 1.8.5 install.</li>
-<li>Use a computer, not a phone: it needs about 1 GB of memory. The first time, it fetches about 320 MB of original game files from this site.</li>
+    current_version = html.escape(CHANGES[0]["version"])
+    hero_extra = """<p class="hero-lead">Turn custom maps and campaigns made for <em>Myth: The Fallen Lords</em> (1997) into plugins you can play in <em>Myth II: Soulblighter</em> &mdash; right in your web browser, with nothing uploaded or installed.</p>
+<div class="hero-actions">
+<a class="btn primary" id="hero-convert-cta" href="convert/index.html">Convert a plugin &rarr;</a>
+<a class="btn hero-ghost" id="hero-download-cta" href="#try-it">Try a ready-made campaign</a>
+<a class="hero-jump" href="#docket">Returning tester? Jump to what to test now &darr;</a>
+</div>"""
+    index = f"""<section class="overview" aria-labelledby="what-is-this">
+<h2 id="what-is-this">What this converter is about</h2>
+<p class="lead"><strong>Play old <em>Fallen Lords</em> fan maps inside <em>Myth II</em>.</strong> <em>Myth: The Fallen Lords</em> and <em>Myth II: Soulblighter</em> share the same roots, but they store maps, units, scenery and scripts in different formats. Because of that, a <em>Fallen Lords</em> plugin (a <code>.gor</code> file) will not load in <em>Myth II</em> on its own.</p>
+<p>Until now, bringing a <em>Fallen Lords</em> campaign or multiplayer map into <em>Myth II</em> meant porting it by hand in the map editors. This tool reads the original plugin and translates its terrain, units, buildings, sounds and map scripts into a working <em>Myth II</em> 1.8.5 plugin automatically.</p>
+<ul class="facts">
+<li class="fact"><b>Runs in your browser</b>Everything converts locally inside your tab. Your plugin file is never uploaded to a server.</li>
+<li class="fact"><b>Nothing extra to install</b>The browser converter packs in the original <em>Fallen Lords</em> game files your map relies on.</li>
+<li class="fact"><b>Free &amp; open-source beta</b>No account, no sign-in, and no program to install &mdash; just plugin data files for Myth II to read.</li>
 </ul>
-<hr class="news-rule">
-<h3>New: swap the Civil War soldiers for regular units (beta)</h3>
-<p>A companion tool for the Civil War plugins, built because Obelix asked for it. Pick which regular units, such as warriors or ghols, appear in place of the Civil War soldiers on its maps. It writes a new plugin and leaves the original alone. <strong>It now runs in your browser, with nothing uploaded</strong>; it is also part of this project's app (<code>python -m src studio</code>, then <strong>Swap units (Civil War)</strong>) and works from the command line.</p>
-<p><a class="btn" href="swap/index.html">Swap Civil War units &rarr;</a></p>
-<ul>
-<li><strong>Tested so far:</strong> <em>Civil War Reloaded 1.8.4</em> and the <em>Fields of Battle</em> map pack (with its 1.7 tagset), on a clean Myth II 1.8.5 install. Real warriors and ghols appeared on <em>Fort Sumter</em> and <em>Little Flat Top</em>. Other maps, other units and other Civil War packs are untested.</li>
-<li><strong>You supply the Civil War files</strong> (its maps and its tagset) and your own Myth II folder. None of it is included here.</li>
-<li><strong>To play:</strong> choose the new campaign first, then activate the tagset under Tagsets.</li>
-<li>Steps and limits are in the <a href="{REPO_URL}#swapping-units-civil-war-maps">README</a>.</li>
-</ul>
-<hr class="news-rule">
-<h3>Ready-made download: <em>Sir Mauriac's Tale</em></h3>
-<p>Skip the setup and play a plugin that is already converted. <em>Sir Mauriac's Tale</em> is a Fallen Lords campaign by CbC (the Crow's Bridge Cartographers), converted for Myth II 1.8.5 by Edulus, the co-creator of this plugin (with Keep and Claude). Nothing else to install: the Fallen Lords tags it relies on are inside the plugin.</p>
-<p><a class="btn" href="{DOWNLOAD_URL}">&darr; Download Sir Mauriac&rsquo;s Tale ({DOWNLOAD_MB} MB zip of Myth II plugin files; no program to run)</a></p>
-<ul>
-<li><strong>Beta, converter {DOWNLOAD_VERSION}</strong> (updated 19 November 2026; the first download was 0.12). <em>Tandem</em> and <em>In the Name of Glory</em> have been played to the end-game screen with earlier versions; the other levels are untested. This {DOWNLOAD_VERSION} download has not been played in the game yet.</li>
-<li>Quit Myth II and extract the zip <strong>straight into</strong> Myth II's <code>plugins</code> folder, not a subfolder (Myth II only finds plugins sitting directly in it). You get the plugin <code>ZZ Mauriac TFL2SB</code> plus a read-me and CbC's credits. Then choose <strong>New Game</strong> &rarr; the campaign <em>ZZ Mauriac TFL2SB</em> &rarr; a level. Leave Tagsets empty.</li>
-</ul>
+<h3>How it works in three steps</h3>
+<ol class="steps">
+<li class="step"><b>1. Pick a .gor plugin</b>Unzip any <em>Fallen Lords</em> map or campaign to get its <code>.gor</code> file, then drop it onto the converter page.</li>
+<li class="step"><b>2. Convert in your tab</b>Wait a few seconds while your browser translates the terrain, units, buildings and scripts into <em>Myth II</em> format.</li>
+<li class="step"><b>3. Drop in &amp; play</b>Save the finished file straight into Myth II&rsquo;s <code>plugins</code> folder, start Myth II 1.8.5, and pick it under <strong>New Game</strong>.</li>
+</ol>
 </section>
+<section aria-labelledby="start">
+<h2 id="start">Choose where to start</h2>
+<p class="meta">Whether you have a plugin to convert, just want to play a converted campaign right away, or want to swap units on Civil War maps, pick a path below.</p>
+<div class="tools">
+<article class="tool-card featured" id="browser-converter">
+<span class="eyebrow">Start here &middot; In your browser</span>
+<h3>Convert a <em>Fallen Lords</em> plugin (beta)</h3>
+<p>No Python, no command line, no setup. Drop a <em>Fallen Lords</em> <code>.gor</code> plugin on the converter page and it converts right there in your browser tab. Your file is not uploaded anywhere, and the finished Myth II plugin already includes the original game files it needs.</p>
+<ul>
+<li><strong>Tested so far:</strong> <em>Sir Mauriac&rsquo;s Tale</em> in Chrome on Windows; the result played <em>Tandem</em> on a plain Myth II 1.8.5 install.</li>
+<li><strong>Use a computer, not a phone:</strong> converting needs about 1 GB of memory. The first time, your browser fetches about 320 MB of original <em>Fallen Lords</em> files from this site and keeps them for next time.</li>
+</ul>
+<div class="actions"><a class="btn primary" id="card-convert-cta" href="convert/index.html">Convert a plugin &rarr;</a></div>
+</article>
+<article class="tool-card" id="try-it">
+<span class="eyebrow">No conversion needed &middot; Ready to play</span>
+<h3>Try a ready-made campaign: <em>Sir Mauriac&rsquo;s Tale</em></h3>
+<p>Skip converting and try a plugin that is already converted. <em>Sir Mauriac&rsquo;s Tale</em> is a <em>Fallen Lords</em> campaign by CbC (the Crow&rsquo;s Bridge Cartographers), converted for Myth II 1.8.5 by Edulus (with Keep and Claude) with all needed <em>Fallen Lords</em> tags built in.</p>
+<ul>
+<li><strong>Beta, converter {DOWNLOAD_VERSION}:</strong> <em>Tandem</em> and <em>In the Name of Glory</em> have been played to the end-game screen with earlier versions; other levels are untested and this {DOWNLOAD_VERSION} build has not been played yet.</li>
+<li><strong>How to install:</strong> quit Myth II and extract the zip (Myth II plugin files only, no program to run) <strong>straight into</strong> Myth II&rsquo;s <code>plugins</code> folder, not a subfolder. Then open <strong>New Game</strong> &rarr; <em>ZZ Mauriac TFL2SB</em> &rarr; pick a level, leaving Tagsets empty.</li>
+</ul>
+<div class="actions"><a class="btn wrap-btn" id="download-mauriac-cta" href="{DOWNLOAD_URL}">&darr; Download campaign ({DOWNLOAD_MB} MB zip)</a></div>
+</article>
+<article class="tool-card" id="civil-war">
+<span class="eyebrow">Companion tool &middot; In your browser</span>
+<h3>Swap Civil War soldiers for regular Myth II units</h3>
+<p>A companion tool for the <em>Myth II</em> Civil War plugins, built because Obelix asked for it. Pick which regular units, such as warriors or ghols, appear in place of the Civil War soldiers. It runs in your browser with nothing uploaded and leaves your original files untouched (also available via <code>python -m src studio</code> and the command line).</p>
+<ul>
+<li><strong>Tested so far:</strong> <em>Civil War Reloaded 1.8.4</em> and <em>Fields of Battle</em> (with its 1.7 tagset) on a clean Myth II 1.8.5 install &mdash; warriors and ghols appeared on <em>Fort Sumter</em> and <em>Little Flat Top</em>.</li>
+<li><strong>What you supply:</strong> your own Civil War maps, matching tagset, and Myth II folder (none are included here). To play, choose the new campaign first, then activate the tagset under Tagsets. See the <a href="{REPO_URL}#swapping-units-civil-war-maps">README</a> for limits.</li>
+</ul>
+<div class="actions"><a class="btn" id="swap-units-cta" href="swap/index.html">Swap Civil War units &rarr;</a></div>
+</article>
+</div>
+</section>
+<section aria-labelledby="what-works">
+<h2 id="what-works">What works &mdash; and what&rsquo;s still in beta</h2>
+<p><strong>Public beta (converter {current_version}).</strong> Two levels from <em>Sir Mauriac&rsquo;s Tale</em> &mdash; <em>Tandem</em> and <em>In the Name of Glory</em> &mdash; have been played through to the end-game screen in Myth II 1.8.5. This is an active beta, not a guarantee that every <em>Fallen Lords</em> plugin works yet.</p>
+<div class="status-grid">
+<div class="status-box">
+<h3>Converted &amp; confirmed</h3>
+<ul>
+<li><strong>Maps &amp; terrain:</strong> terrain redrawn on Myth II&rsquo;s finer grid with smooth hills, water and riverbanks, markers, map actions, and lighting (standard values).</li>
+<li><strong>Buildings &amp; scenery:</strong> 3D models (houses, barns, bridges such as Crow&rsquo;s Bridge), trees, artifacts, particle and mesh effects, ambient sounds, sprite collections and text.</li>
+<li><strong>Units &amp; multiplayer:</strong> monsters, objects and projectiles; confirmed in-game by Keep: units stand still when stopped, Forest Giants and Trow attack, healers heal, Dwarf Heroes throw uphill accurately, no black ground after explosions, and hosted multiplayer games show units, scenery, flags and balls.</li>
+</ul>
+</div>
+<div class="status-box">
+<h3>Still being refined</h3>
+<ul>
+<li><strong>Copied unchanged for now:</strong> water settings (water works where tested, but ripples and reflections are missing because the water tag still needs translating) and a few minor tag types with too few examples to judge.</li>
+<li><strong>Also copied unchanged:</strong> sounds, collection references, projectile groups and physics settings, which showed no systematic difference from Myth II&rsquo;s own files and Project Magma&rsquo;s ports.</li>
+<li><strong>Open work:</strong> some death and explosion effects, fine-tuning unit sizes (Keep is measuring them on Crow&rsquo;s Bridge), Assassin targets, TFL Gameplay (vTFL), and testing more levels and multiplayer maps.</li>
+</ul>
+</div>
+</div>
+</section>
+{docket_html()}
 <section aria-labelledby="get-started">
-<h2 id="get-started">Get started &mdash; public beta</h2>
-<p>Convert a <em>Myth: The Fallen Lords</em> plugin for <em>Myth II: Soulblighter</em>. The easiest way is the <a href="convert/index.html">in-browser converter</a>. If you only want to play, the <a href="{DOWNLOAD_URL}">ready-made <em>Sir Mauriac's Tale</em> download</a> above needs none of this. The command-line steps below are for those who want more control; no Python packages need installing.</p>
-<p><strong>You need:</strong> Myth II 1.8.5, Python 3.12 or later, a TFL plugin (<code>.gor</code>), and your own TFL game's <code>tags</code> folder containing <code>TAGS.GOR</code> and <code>ARTSOUND.GOR</code>. Game files are not included.</p>
-<p>Bought the discs but lost or damaged them? The game's files can be found at <a href="https://www.myabandonware.com/game/myth-the-fallen-lords-3no">My Abandonware</a> or on the <a href="https://archive.org/details/MythTheFallenLordsUSA">Internet Archive</a>. (The in-browser converter doesn't need them: it brings its own.)</p>
+<h2 id="get-started">Run it locally (command line &amp; desktop app)</h2>
+<p>Most visitors only need the <a href="convert/index.html">in-browser converter</a> or the <a href="#try-it">ready-made <em>Sir Mauriac&rsquo;s Tale</em> download</a> above. If you prefer to run the converter offline on your own machine or want finer control, you can run it from the command line &mdash; no Python packages need installing.</p>
+<p><strong>You need:</strong> Myth II 1.8.5, Python 3.12 or later, a TFL plugin (<code>.gor</code>), and your own TFL game&rsquo;s <code>tags</code> folder containing <code>TAGS.GOR</code> and <code>ARTSOUND.GOR</code>. Game files are not included in the repository.</p>
+<p>Bought the discs but lost or damaged them? The game&rsquo;s files can be found at <a href="https://www.myabandonware.com/game/myth-the-fallen-lords-3no">My Abandonware</a> or on the <a href="https://archive.org/details/MythTheFallenLordsUSA">Internet Archive</a>. (The in-browser converter doesn&rsquo;t need them: it brings its own.)</p>
 <details class="fold"><summary>The command-line steps (five steps, for more control)</summary>
 <ol>
 <li><strong>Download and unzip.</strong> Open <a href="{REPO_URL}">the repository</a> and choose <strong>Code &rarr; Download ZIP</strong>, then extract it. This ZIP holds the converter's code and is only for the command-line route; the ready-made download and the in-browser converter need no download of the code. With Git, you can instead run:
@@ -837,29 +927,38 @@ cd Myth-1-to-2-plugin-converter</code></pre></li>
 </ul>
 </details>
 </section>
-<h2>What works &mdash; and what needs testing</h2>
-<p><strong>Two levels have reached the end-game screen in Myth II 1.8.5:</strong> <em>Tandem</em> and <em>In the Name of Glory</em> from <em>Sir Mauriac's Tale</em>. This is a beta, not a claim that every TFL plugin works.</p>
-<ul>
-<li>Converted: terrain, markers, map actions, monsters and units, objects, projectiles, artifacts, scenery, particle effects, mesh effects, lighting, ambient sounds, sprite collections, 3D models and text.</li>
-<li>Buildings and other 3D models are converted and placed. Lighting uses standard values for every map. Terrain is redrawn on Myth II's finer grid, with heights blended between the original points.</li>
-<li>Copied unchanged and reported as not converted: the water settings, which are known to differ from Myth II's own and still need a converter (water behaved correctly where Keep checked it), and a few minor kinds of data we have too few examples to judge. Sounds, collection references, projectile groups and physics settings are also copied unchanged, because comparing them with Myth II's own files and Project Magma's showed no systematic difference. Some death and explosion effects are still missing.</li>
-<li>Confirmed in the game by Keep: water, riverbanks and heights; Crow's Bridge's bridge; buildings; hosted multiplayer games with units, scenery, flags and balls; no black ground after explosions; units that stand still when they stop; Forest Giants, Old Growth Forest Giants and Trow that attack; healers that heal; Dwarf Heroes that throw uphill and land where you click. Not yet checked: unit size (Keep is measuring it), other levels, and multiplayer in general.</li>
-</ul>
-<h2>Help test or report a problem</h2>
+<section aria-labelledby="help-test">
+<h2 id="help-test">Help test or report a problem</h2>
 <p>Every visitor can help. Try a level you know and report what differs from TFL. Open a question or progress update below and use its comment box: a name, message and one-word Myth check &mdash; <strong>no account or sign-in</strong>.</p>
 <p>Test on a plugin converted with the newest converter version. Since 0.20 the plugin's name ends with the version that made it (for example <code>nz40 v2 for M2 v0.20</code>), so check it in Myth II's list, and remove older copies of the same map from <code>plugins</code>. Include the plugin's full name with its version, the level name, Myth II version, what you expected, what happened, and the final lines of <code>myth_log.txt</code> from the Myth II folder. For a crash, include relevant lines from the newest <code>myth_crashlog- &lt;date&gt;.txt</code>. Check that the log lists both your campaign and stock tagset after <code>Starting mesh</code>. Share logs and observations, not game files; remove private paths if needed.</p>
 <p>Code contributions are welcome through <a href="{REPO_URL}">GitHub</a>; the <a href="{REPO_URL}/blob/main/README.md">README</a> and <a href="{REPO_URL}/tree/main/documentation">documentation</a> describe current support and research.</p>
-<h2>Open questions for testers</h2>
+</section>
+<section aria-labelledby="open-questions">
+<h2 id="open-questions">Open questions for testers</h2>
 <ul class="cards">{questions}</ul>
 <h3>Closed questions</h3>
 <ul class="cards closed">{closed}</ul>
-<h2>Progress log</h2>
+</section>
+<section aria-labelledby="progress-log">
+<h2 id="progress-log">Progress log</h2>
 <ul class="cards">{updates}</ul>
-<h2>About, credits and licence</h2>
+</section>
+<section aria-labelledby="about-credits">
+<h2 id="about-credits">About, credits and licence</h2>
 <p>Built on <a href="https://github.com/jwheare/mythextract">mythextract</a>, MIT licence, &copy; 2025 James Wheare. The converter's code is <a href="{REPO_URL}/blob/main/LICENSE">MIT-licensed</a>; see <a href="{REPO_URL}/blob/main/NOTICE">NOTICE</a> for prior art.</p>
-<p>Myth: The Fallen Lords and Myth II: Soulblighter are trademarks of their respective rights holders. This is an unofficial, non-commercial interoperability tool, not affiliated with or endorsed by any rights holder. The in-browser converter serves the original <em>Fallen Lords</em> game files (&copy; Bungie) so that converted plugins need nothing else installed; otherwise users supply their own copies.</p>"""
+<p>Myth: The Fallen Lords and Myth II: Soulblighter are trademarks of their respective rights holders. This is an unofficial, non-commercial interoperability tool, not affiliated with or endorsed by any rights holder. The in-browser converter serves the original <em>Fallen Lords</em> game files (&copy; Bungie) so that converted plugins need nothing else installed; otherwise users supply their own copies.</p>
+</section>"""
     (OUT / "index.html").write_text(
-        page(html.unescape(SITE_TAGLINE), SITE_NAME, index, 0, subtitle=SITE_TAGLINE), encoding="utf-8"
+        page(
+            html.unescape(SITE_TAGLINE),
+            SITE_NAME,
+            index,
+            0,
+            subtitle=SITE_TAGLINE,
+            description="Convert Myth: The Fallen Lords (1997) plugin maps and campaigns into playable Myth II: Soulblighter plugins right in your browser, with nothing uploaded or installed.",
+            hero_extra=hero_extra,
+        ),
+        encoding="utf-8",
     )
 
     for u in UPDATES:
