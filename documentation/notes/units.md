@@ -457,6 +457,18 @@ port and Unity alike, and the only TFL attacks with flag words 0x060f, 0x060a,
 0x069a are these dwarves) were tried and reverted: not needed for the throw to
 work. They remain a candidate if a dwarf behaviour difference turns up.
 
+> **Update (15 December 2026): why the fix works, from Mandrake.** Mandrake
+> (github.com/bbeazley/mandrake, commit `d0218ba`) shows both engines ignore a
+> negative spread when the throw is made: TFL adds nothing for a spread below 1
+> (`mandrake-tfl-sim/src/attacks.rs`), Myth II nothing for one not above 0
+> (`mandrake-sim/src/engine_attack.rs`). So the hero always threw at 92, in
+> both games. The difference is in Myth II's aiming, which plans with the mean
+> speed, base plus half the spread (same file, `velocity_delta / 2`):
+> 92 + (-81 / 2) = 52. The hero judged an uphill target out of reach at 52 and
+> walked closer. With the spread written as 0 it plans with 92, the speed it
+> throws at, as TFL did. The guess above ("tops out at 11") was wrong about
+> the throw; the fix is right for this reason instead.
+
 
 ## 36. Keep's 22 November reports (investigated 30 November)
 

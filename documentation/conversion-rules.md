@@ -67,6 +67,8 @@ level beyond the ones above. **Kept as TFL has it:** Yearling and giant death
 pieces turn teal when hit: they throw trow chunks, which take no colours from a
 giant in either engine and are drawn in the trow sprites' raw teal palette
 unless a trow is on the map. By Mandrake's model TFL did the same; the
-converter stays faithful by decision (15 December 2026, §34). **Known bugs:**
-Dwarf Heroes
-not throwing uphill has a likely fix in 0.19 (§35), not yet checked.
+converter stays faithful by decision (15 December 2026, §34). **Open reports** (§36): a
+healer spending a root on bare ground, and Soulblighter's custom attack, both
+uninvestigated in the game; the artillery satchel, Alric's Dispersal Dream and
+indestructible trees and stones have fixes awaiting a game test. **Fixed:**
+Dwarf Heroes now throw uphill (0.19, confirmed by Keep on 22 November; §35).
