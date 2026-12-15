@@ -64,5 +64,8 @@ On Myth II 1.8.5:
 
 **Not yet checked in the game:** unit size since 0.13 (Keep is measuring), any
 level beyond the ones above. **Known bugs:** Yearling death pieces turn teal
-when hit (they are trow chunks without the trow's colouring; §34). Dwarf Heroes
+when hit: they throw trow chunks, which take no colours from a giant in either
+engine and are drawn in the trow sprites' raw teal palette unless a trow is on
+the map. By Mandrake's model TFL did the same, so this is faithful; a fix would
+be a choice, not a correction (§34). Dwarf Heroes
 not throwing uphill has a likely fix in 0.19 (§35), not yet checked.

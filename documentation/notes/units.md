@@ -328,7 +328,7 @@ the Shade x0.80) are not modelled.
 berserk hero and fir'bolg hero about 0.80, Magma's about 0.70. Waiting for Keep's
 measurements against the Butcher's shop on Crow's Bridge before changing it.
 
-## 34. Why the Yearlings' death pieces turn teal (open; Keep, 0.18)
+## 34. Why the Yearlings' death pieces turn teal (explained; Keep, 0.18)
 
 Keep: a dead Yearling's pieces look like a forest giant's, but once hit they
 become bright teal chunks; they should be an earth tone. Measured in the stock
@@ -384,6 +384,37 @@ chunks, the minimal fix is one of: (1) write the pieces' detonation group as
 none, as MythPack does (loses the chunks); (2) give the converted `ents` Magma's
 colours (keeps the chunks, may also tint the giants). A test build of each is
 the way to choose.
+
+> **Update (15 December 2026): the mechanism, from Mandrake.** Mandrake (an
+> open-source Myth engine, github.com/bbeazley/mandrake, commit `d0218ba`)
+> models both engines, and both have the same rule. A projectile flagged "uses
+> owner colour table" takes its source's colours **only when its own collection
+> is the source's collection**: Myth II `mandrake-sim/src/projectile_groups.rs`
+> (`flags & 1 != 0 && proj.collection == Some(o.collection)`), TFL
+> `mandrake-tfl-sim/src/projectiles.rs` (`f & 1 != 0 && def.tag(0x04) ==
+> Some(src.collection)`). `trpi` (collection `trra`) thrown by a giant's piece
+> (collection `ent.`) therefore never takes the giant's colours, in either game.
+> `ents` plays no part, so remedy (2) above, recolouring `ents`, would not
+> change the chunks.
+>
+> What it gets instead, in Myth II: for each collection, the first `core`
+> loaded for the map that names it (`engine_rng/markers.rs`,
+> `collection_table0_load_order`, first claim wins), or the raw palette if none
+> does. On a map with no trow, no core claims `trra`, so the chunks are drawn
+> in `trra`'s raw palette: teal. Mandrake's TFL renderer draws such an object
+> uncoloured as well (`tfl_objects.rs`, `look_colours`), so by its model
+> The Fallen Lords showed teal chunks too and the converter is faithful.
+>
+> Over all stock TFL projectiles with the flag: 98 are thrown only by
+> projectiles of their own collection, 123 only by units or map actions, 2
+> (`rhbs`, `soga`) only by other collections, and 3 by both (`trpi`, and the
+> dwarf's `dwbc` and `dwpc`).
+>
+> **Predictions to check in Myth II:** chunks from a giant's pieces are teal
+> on a map with no trow; on a map whose trow load before anything else names
+> `trra`, they come out grey. If an earth tone is wanted regardless of TFL,
+> remedy (1) (no detonation group on `enar`, `enhe`, `enle`, as MythPack does)
+> is the one that works.
 
 ## 35. Why the Dwarf Heroes would not throw uphill (0.19; Keep, 0.18)
 
