@@ -48,6 +48,17 @@ they made possible: that Myth II's terrain grid is genuinely double TFL's
 resolution rather than a different bookkeeping convention.
 
 
+`tools/mandrake-check` reads our converted plugins with the Myth II tag readers
+of:
+
+    Mandrake
+    https://github.com/bbeazley/mandrake
+    MIT OR Apache-2.0, Copyright (c) the myth2-sourceport contributors
+
+It is a build dependency pinned to one commit and fetched by Cargo. No Mandrake
+code is vendored or reproduced here.
+
+
 Trademarks and game data
 ------------------------
 

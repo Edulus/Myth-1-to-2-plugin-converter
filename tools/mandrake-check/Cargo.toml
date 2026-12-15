@@ -1,0 +1,15 @@
+[package]
+name = "mandrake-check"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Reads every tag of a converted Myth II plugin with Mandrake's Myth II tag readers"
+
+# Mandrake (https://github.com/bbeazley/mandrake, MIT OR Apache-2.0) is pinned to
+# the commit this checker was written against. Change the rev on purpose only.
+[dependencies]
+mandrake-tag = { git = "https://github.com/bbeazley/mandrake", rev = "d0218ba39a26611f9509613b1172c34ca208336f" }
+mandrake-common = { git = "https://github.com/bbeazley/mandrake", rev = "d0218ba39a26611f9509613b1172c34ca208336f" }
+
+[workspace]

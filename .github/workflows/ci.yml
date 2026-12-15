@@ -1,6 +1,7 @@
 # Runs on every push and pull request (improvement plan item B3).
 #   python  -- the converter's test suite (tests needing game files skip)
 #   worker  -- the comment service's tests
+#   mandrake-check -- converted stock tags must read in Mandrake's Myth II readers
 #   site    -- docs/ must be what scripts/keep_site.py builds from this commit
 name: CI
 
@@ -34,6 +35,22 @@ jobs:
           node-version: "22"
       # The tests import only the worker's own source; no install needed.
       - run: npm test
+
+  mandrake-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tools/mandrake-check/target
+          key: mandrake-check-${{ hashFiles('tools/mandrake-check/Cargo.lock') }}
+      - run: tools/mandrake-check/check-stock.sh
 
   site:
     runs-on: ubuntu-latest

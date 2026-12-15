@@ -61,3 +61,6 @@ Thumbs.db
 
 # Chrome crash-reporter noise left by headless browser tests
 debug.log
+
+# Rust build output (tools/mandrake-check)
+target/
