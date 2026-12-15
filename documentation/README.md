@@ -20,7 +20,7 @@ the measurements behind it. Written as the work happened, so a section can be
 overturned by a later one; each file opens with a short "Where this stands"
 summary, and overturned passages carry an **Update** note.
 
-Sections keep their original numbers (§1 to §35), which the code cites as
+Sections keep their original numbers (§1 to §37), which the code cites as
 `documentation/notes/<file>.md section N`. There is no §10.
 
 | File | Sections | Topic |
@@ -33,6 +33,7 @@ Sections keep their original numbers (§1 to §35), which the code cites as
 | [notes/stock-tags.md](notes/stock-tags.md) | 18, 33 | Converting the stock TFL tags layer by layer until levels played; the types still copied unchanged |
 | [notes/multiplayer.md](notes/multiplayer.md) | 26 | Netgame types on palette entries; flags and balls |
 | [notes/unit-swapper.md](notes/unit-swapper.md) | 19, 25 | The Civil War unit swapper, on the command line and in the browser |
+| [notes/mandrake.md](notes/mandrake.md) | 37 | Mandrake, a Rust engine with a TFL 1.5 port: what it offers us, and a cross-check of `mons` reference offsets |
 
 ## Elsewhere
 

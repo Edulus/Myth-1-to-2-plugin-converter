@@ -14,6 +14,7 @@ humans reading the format. Below is how to get each one back.
 | `mythextract/` | The reverse-engineering project this is built on | MIT, © 2025 James Wheare |
 | `manuals/` | Official Fear and Loathing editor manuals, v1.8.5 | © 1998 Bungie Software / Tyson (Ferrex) Green |
 | `mesh-converter/` | Iron's TFL→Myth II mesh converter, C source | "released as-is with permission from iron" |
+| `mandrake/` | A Rust engine that plays TFL, Myth II and Myth III, with a port of the TFL 1.5 engine | MIT OR Apache-2.0, © the myth2-sourceport contributors |
 
 ## mythextract — the format research
 
@@ -62,3 +63,15 @@ Only `ReadMe.txt`, `converter.c` and `winconverter.c` are kept here — the
 compiled Mac/Windows binaries in the original archive are not needed to read the
 logic. See documentation/notes/maps.md section 14 for what was taken from it, and for the two
 places its approach was improved on rather than copied.
+
+## mandrake — a TFL 1.5 engine port, in Rust
+
+An open-source engine for all three Myth games. Its TFL simulation was ported
+from the TFL 1.5 engine and checked against it, so it is a reference for how TFL
+actually uses each field. See documentation/notes/mandrake.md section 37.
+
+```sh
+git clone https://github.com/bbeazley/mandrake reference/mandrake
+```
+
+Commit studied: `d0218ba39a26611f9509613b1172c34ca208336f`.
