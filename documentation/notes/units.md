@@ -536,6 +536,22 @@ The other reports remain unresolved; these findings constrain the next work:
   `use_attack_frequency` 0 vs 1. No data difference is a clear cause, so the
   next step is to confirm in game that Bungie's own Journeyman does not spend
   a root on bare ground before changing anything.
+
+  **Update (15 December 2026), from Mandrake** (github.com/bbeazley/mandrake,
+  commit `d0218ba`): both engines choose a special ability the same way. On a
+  special-ability order (mode 2) Myth II takes any attack with flag 0x80 as
+  usable and in range, with no check on what is under the cursor
+  (`mandrake-sim/src/attack_ai.rs`), and TFL the same
+  (`mandrake-tfl-sim/src/combat.rs`, `ok = af & 0x80 != 0`). An attack with
+  flag 0x10 spends one ammunition each time it fires, in both
+  (`mandrake-tfl-sim/src/attacks.rs`; Myth II's `attack_usable` refuses it
+  only at zero). The heal (0x0290) has both flags, in our conversion and in
+  Bungie's Journeyman alike. So by Mandrake's model a heal ordered onto bare
+  ground fires and spends a root in TFL, in Myth II with Bungie's own
+  Journeyman, and in the converted plugin: faithful, not a conversion bug.
+  Not covered: whether either game's interface refuses the order before it
+  reaches the unit. A quick check in Myth II with Bungie's Journeyman would
+  settle that.
 - **Soulblighter:** the custom attack has five starting ammo and zero maximum,
   but a native Myth II cannon also has starting ammo and zero maximum, so that
   alone is not evidence of a bug. Investigate its attack/projectile chain.
