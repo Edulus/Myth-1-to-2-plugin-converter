@@ -415,6 +415,9 @@ the way to choose.
 > `trra`, they come out grey. If an earth tone is wanted regardless of TFL,
 > remedy (1) (no detonation group on `enar`, `enhe`, `enle`, as MythPack does)
 > is the one that works.
+>
+> **Decision (15 December 2026):** keep it faithful to TFL. The converter
+> leaves the chain as TFL has it, and teal chunks are expected, not a bug.
 
 ## 35. Why the Dwarf Heroes would not throw uphill (0.19; Keep, 0.18)
 

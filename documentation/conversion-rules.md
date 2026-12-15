@@ -63,9 +63,10 @@ On Myth II 1.8.5:
   and Yearlings heal themselves only (0.18) (Keep, 19 November; §30, §31).
 
 **Not yet checked in the game:** unit size since 0.13 (Keep is measuring), any
-level beyond the ones above. **Known bugs:** Yearling death pieces turn teal
-when hit: they throw trow chunks, which take no colours from a giant in either
-engine and are drawn in the trow sprites' raw teal palette unless a trow is on
-the map. By Mandrake's model TFL did the same, so this is faithful; a fix would
-be a choice, not a correction (§34). Dwarf Heroes
+level beyond the ones above. **Kept as TFL has it:** Yearling and giant death
+pieces turn teal when hit: they throw trow chunks, which take no colours from a
+giant in either engine and are drawn in the trow sprites' raw teal palette
+unless a trow is on the map. By Mandrake's model TFL did the same; the
+converter stays faithful by decision (15 December 2026, §34). **Known bugs:**
+Dwarf Heroes
 not throwing uphill has a likely fix in 0.19 (§35), not yet checked.
