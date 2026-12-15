@@ -27,8 +27,10 @@ and 0.18 and are not yet checked in the game. Other levels are untested.
 The converter handles terrain, markers, map actions, monsters/units and their
 objects, projectiles, artifacts, scenery, weather, mesh effects, lighting,
 ambient sounds, sprite collections, text and building models (`mode`/`geom`).
-Lighting uses standard values for every map, and a few tag types (including
-water definitions and projectile groups) are still copied unchanged.
+Lighting uses standard values for every map (TFL's own engine never loads its
+lighting tags; night maps keep their tint). Water definitions now convert, and
+the tag types still copied unchanged (projectile groups, sounds and a few
+others) have been measured to need no change.
 [documentation/conversion-rules.md](documentation/conversion-rules.md) has the
 rule for every tag type and what has been checked in the game.
 
@@ -381,8 +383,8 @@ documentation/     conversion rules, research notes, the site and releases, plan
 
 Only two single-player levels have been tested through to the end-game screen.
 Lighting uses standard values, and terrain heights are blended between the
-original points (no hand detail as in Magma's ports). Water definitions, projectile
-groups and a few other types are copied unchanged. Expect manual finishing work
+original points (no hand detail as in Magma's ports). Projectile groups and a
+few other types are copied unchanged, measured to need no change. Expect manual finishing work
 and verify each level in game; a passing file round-trip is not a gameplay test.
 See [documentation/conversion-rules.md](documentation/conversion-rules.md).
 

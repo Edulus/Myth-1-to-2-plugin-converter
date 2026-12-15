@@ -323,3 +323,48 @@ stock TFL meshes that name a wind (`liwi`, `stwi`) still name it after `tagset`.
 
 So `ligh` and `wind` stay copied unchanged. With §37, every type still copied
 is now copied for a measured reason.
+
+
+## 39. Per-map lighting: what a TFL map's look is made of (15 December 2026)
+
+`meli` converts every stock TFL lighting tag to the same Myth II lighting
+(§18), which was listed as a loss: "per-map tone, darker caves, brighter snow,
+not carried". Checked against Mandrake (commit `d0218ba`) and the stock maps,
+there is little or nothing to carry.
+
+**TFL's engine does not load `meli`.** Mandrake's copy of the original TFL
+engine's table of tag groups (`mandrake-tag/src/tfl/defs.rs`,
+`TFL_TAG_DEFINITIONS`) has no entry for `meli`, as for `bina`, `temp` and the
+other groups the game itself never loads. In TFL it is an editor tag, used when
+the map's shading is computed.
+
+**Nothing map-specific is baked into the cells.** Each TFL cell's word at +2
+(Myth II's "normal", which Loathing recomputes, §27) was measured over all 40
+stock meshes, 397,224 cells: it is 0 on flat ground under every lighting tag,
+and its two bytes grow with the steepness of the ground (correlation 0.92 and
+0.84 with slope; at a slope of 256 both bytes are about 18). The curve is the
+same for every lighting tag, moonlight (`moli`, `mo#1`), snow, daylight
+(`deml`) and the rest, within noise:
+
+| Lighting tag | Slope 128 | 256 | 384 | 512 (high/low byte) |
+|---|---|---|---|---|
+| `deml` (daylight, 82,495 cells at 128) | 7/9 | 19/19 | 37/36 | 60/56 |
+| `moli` (moonlight) | 8/10 | 19/19 | 36/32 | 53/47 |
+| `snow` | 8/10 | 20/20 | 37/36 | 59/55 |
+| `wimo` | 6/6 | 17/16 | 36/33 | 59/57 |
+
+So the cell word is shading from the shape of the ground only, which the
+converter copies (§20).
+
+**The night look is the global tint**, at mesh header 0xd8 in both games. 4 of
+the 40 stock maps have one, including the moonlit `2mll` (blue, fraction 76) and
+`3mll` (fraction 128), and the converter already carries it unchanged.
+
+**What this means.** A TFL map's look is its landscape art, its slope shading
+and its tint, and all three convert. TFL's per-map `meli` values never reached
+the game, so there is nothing to recover from them. Our uniform Myth II
+lighting is a neutral choice, not a loss. What is not known from here: how much
+Myth II 1.8.5 itself applies a `meli`'s intensities in the game, rather than
+only in Loathing. If it does, converted maps get Bungie's base-game intensities.
+An in-game comparison of a night map (`2mll`) with its `meli` swapped would show
+it.

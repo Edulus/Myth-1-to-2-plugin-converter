@@ -17,9 +17,11 @@ Measured across all 8 stock TFL lighting tags and 28 distinct Myth II ones
 * **The intensities** have no clean one-to-one match among TFL's other floats,
   and Myth II's are near-uniform: Bungie's three base-game tags agree exactly
   (ambient 0.1, diffuse 1.0, model shading 0.3, total 0.95, smoothing 3, filter
-  0x4000). Those are used. Per-map tone -- darker caves, brighter snow -- is not
-  carried yet; TFL's float 9 is a candidate for maximum total (0.85 for moon
-  light, as in Magma's moon) on too little evidence to use.
+  0x4000). Those are used. Per-map tone is not lost by this: TFL's engine does
+  not load ``meli`` at all, the cells' shading is the same for every lighting
+  tag, and night maps get their look from the mesh's global tint, which is
+  carried (documentation/notes/stock-tags.md section 39). TFL's float 9 (0.85
+  for moon light) is therefore not used.
 """
 
 import struct
