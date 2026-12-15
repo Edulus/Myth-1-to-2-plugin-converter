@@ -1,12 +1,12 @@
 # Converting the stock TFL tags, layer by layer
 
-**Where this stands (17 November 2026).** Every layer in the table below is now
+**Where this stands (15 December 2026).** Every layer in the table below is now
 converted: `proj`, `scen`, `unit`, `arti`, `meef`, `part`, `.256`, `obje`,
-`meli`, and since 0.13 `amso` (§33). Engine-facing tags are left to Myth II's
-own versions. Still copied unchanged: `prgr`, `core`, `soun`, `phys` (measured:
-no systematic difference, §33), and `lpgr`, `medi`, `ligh`, `wind` (they differ,
-or there are too few samples; `medi` needs a converter). Unit scale is no
-longer copied (§32, in [units.md](units.md)).
+`meli`, since 0.13 `amso` (§33), and now `medi` (water; empty references written
+as none, see [conversion-rules.md](../conversion-rules.md)). Engine-facing tags
+are left to Myth II's own versions. Still copied unchanged: `prgr`, `core`,
+`soun`, `phys` and `lpgr` (measured right, §33 and §37), and `ligh`, `wind`
+(too few samples). Unit scale is no longer copied (§32, in [units.md](units.md)).
 
 ## 18. In-engine experiment 3 — converting the stock TFL tags, layer by layer
 
@@ -254,3 +254,43 @@ on 18 November: amso 22 pairs, 20-37 (the sound slots plus the retuned radius at
 55; prgr, phys, core and soun none. The Bungie pair counts come out slightly
 different from the table's (amso 33, lpgr 10, prgr 79, soun 234) because they
 depend on which stock archives are passed.
+
+
+## 37. `lpgr` and `phys` checked against Mandrake: copying them is right (15 December 2026)
+
+§33 left `lpgr` undecided: bytes 62 and 72-77 go from `00` to `01` on
+alternate bytes between TFL and the Myth II copies. Mandrake (an open-source
+Myth engine, github.com/bbeazley/mandrake, commit `d0218ba`) reads `lpgr` for
+both games with one reader (`mandrake-client/src/projectile_local.rs`,
+`LocalDefinition::parse_with_rules`) and a few TFL rules, which settles it.
+
+**The layout is shared.** Flags at 0, collection 4, physics 8, sequence 0x0c,
+then scale, speed, count, outward, lifetime, transfer, height, start and end
+periods, on duration (0x38, 0x3c), start stretch (0x40-0x46), end stretch
+(0x48-0x4e), team rule 0x50; every stock TFL `lpgr` is 128 bytes and nothing
+past 0x50 is set except stretch values.
+
+**The bytes §33 saw are read only under a flag.** 72-77 are the end stretch
+(0x0100, 1.0 in 8.8 fixed point, in the Myth II copies); the stretch fields are
+used only when flags 0x20000 (start x), 0x40000 (start y), 0x80000 (end x) or
+0x100000 (end y) are set, and otherwise the sprite keeps its normal size. Byte
+62 is the random spread of the on-duration, used only under flag 0x80. The two
+stock TFL groups that do set a stretch flag (`ebfi`, `grdl`, start y) carry real
+stretch values at the Myth II offsets (0 to 1.0 and 0 to 20.0), so TFL used the
+same fields. With the flag off, TFL's zeros and Myth II's 1.0 behave the same.
+
+Not settled from here: whether the Myth II pairs with byte 62 set also have
+flag 0x80 on, which would be a retuned duration (Myth II's tags are not in this
+environment). Tuning either way, not format.
+
+**`phys`.** TFL's orbiting physics (kind 1) has no rise; Myth II reads one at
+0x18. All four stock TFL orbits (`coge`, `swir`, `teis`, `teos`) hold 0 there,
+so Myth II reads "no rise". Other kinds share the layout.
+
+**What differs is engine behaviour, which no tag edit changes:** Myth II gives
+each particle a random permutation of its sequence where TFL always uses the
+first; Myth II spawns a group's particles at once when it has no start period;
+TFL draws a group's particles newest first. These may make TFL effects look a
+little different in Myth II.
+
+So `lpgr` and `phys` stay copied unchanged, now with a reason.
