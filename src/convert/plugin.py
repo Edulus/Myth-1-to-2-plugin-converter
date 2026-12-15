@@ -8,7 +8,7 @@ What this does **not** do yet is as important as what it does, and the result
 reports both:
 
 * **Bodies of unsupported tag types pass through unchanged.** Where the two
-  games' layouts differ (`medi`, for one), that produces a correctly-headed tag
+  games' layouts differ (perhaps `lpgr`, `ligh`, `wind`), that produces a correctly-headed tag
   with wrong contents. Every such tag is listed in the report.
 * **Container checksums are written as zero.** The algorithm is unknown, and
   measurement showed it does not matter: Myth II 1.8.5 validates neither field
