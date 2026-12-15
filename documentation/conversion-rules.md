@@ -28,7 +28,7 @@ as unconverted. It is never presented as converted.
 | `prgr`, `core`, `soun`, `phys` | pass-through | measured against Myth II's stock and Magma's copies: no systematic difference (§33); `phys` orbits have no rise in TFL and all hold 0 where Myth II reads one (§37) | -- |
 | `medi` | **converts** | none: same 256-byte layout, as Mandrake's TFL and Myth II readers agree; a zero 16-byte tail (`firw`, `ice `) dropped. The differences from Magma's copies are its renamed group ids and tuning (§33) | empty projectile-group and local-group references written as none (`FFFFFFFF`) |
 | `lpgr` | pass-through, measured right | none: same layout; the stretch fields that are 0 in TFL and 1.0 in Myth II are read only under flags TFL leaves off (§37) | -- |
-| `ligh`, `wind` | pass-through | too few samples to tell (§33) | -- |
+| `ligh`, `wind` | pass-through, measured right | none: same layout in both games, read at the same offsets by Mandrake's TFL and Myth II code; the wind reference in the mesh header is kept (§38) | -- |
 | *(every tag)* | header converts | TFL `tag_version` and `flags` dropped, measured safe (§9); `version` clamped to int16 | `identifier` (unique, sequential), `type` (mirrors the container), `flags`, `destination`, `owner_index` (§9) |
 | *(container)* | header converts | TFL `checksum` and `mod_time` dropped | `checksum` and `header_checksum` written as zero: Myth II validates neither (§11); `type` = `PLUGIN` |
 

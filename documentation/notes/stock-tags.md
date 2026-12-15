@@ -5,8 +5,8 @@ converted: `proj`, `scen`, `unit`, `arti`, `meef`, `part`, `.256`, `obje`,
 `meli`, since 0.13 `amso` (§33), and now `medi` (water; empty references written
 as none, see [conversion-rules.md](../conversion-rules.md)). Engine-facing tags
 are left to Myth II's own versions. Still copied unchanged: `prgr`, `core`,
-`soun`, `phys` and `lpgr` (measured right, §33 and §37), and `ligh`, `wind`
-(too few samples). Unit scale is no longer copied (§32, in [units.md](units.md)).
+`soun`, `phys`, `lpgr`, `ligh` and `wind`, each measured right (§33, §37,
+§38). Unit scale is no longer copied (§32, in [units.md](units.md)).
 
 ## 18. In-engine experiment 3 — converting the stock TFL tags, layer by layer
 
@@ -294,3 +294,32 @@ TFL draws a group's particles newest first. These may make TFL effects look a
 little different in Myth II.
 
 So `lpgr` and `phys` stay copied unchanged, now with a reason.
+
+
+## 38. `ligh` and `wind` checked against Mandrake: copying them is right (15 December 2026)
+
+§33 had too few pairs to judge these two. Mandrake (commit `d0218ba`) reads both
+for each game, which settles the layout without more samples.
+
+**`ligh` (lightning), 64 bytes.** TFL's simulation
+(`mandrake-tfl-sim/src/lightning.rs`) and Myth II's
+(`mandrake-sim/src/lightning.rs`, `LightningDefinition::from_bytes`) read the
+same offsets: flags 0, collection 4, the two state timers 8 and 0x0c, overrun
+0x10, sequences 0x14-0x18 (TFL stains the ground with 0x18, Myth II reads the
+same word as its third sequence), speed 0x1a, and a 16-byte damage block at
+0x28 read with the same layout as a projectile's. The shared look reader
+(`LightningLook`) adds branch fields 0x1e-0x26 and the bolt count at 0x38 for
+both. All five stock TFL lightnings decode sensibly (`wewb` has damage type -1:
+no damage). The bytes §33 saw differ, 15, 18, 27, 52 and 55, are the second
+timer, the overrun, the speed and two damage words: tuning, not format.
+
+**`wind`, 128 bytes.** One reader serves both games: Myth II's map load
+(`mandrake-sim/src/engine_rng/map_load.rs`, `fire_and_wind_for_new_map`) and
+TFL's weather (`mandrake-client/src/tfl/scene/weather.rs`) read period 4,
+period range 8, rate 0x0c, base velocity 0x10-0x18 and its range 0x1c-0x24.
+Myth II needs at least 0x44 bytes; TFL's are 128. Both games find the wind from
+the mesh header at 0xe4, and the converter keeps it there: all 12 of the 40
+stock TFL meshes that name a wind (`liwi`, `stwi`) still name it after `tagset`.
+
+So `ligh` and `wind` stay copied unchanged. With §37, every type still copied
+is now copied for a measured reason.
