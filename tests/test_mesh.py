@@ -731,6 +731,24 @@ class TestMeshBodyConversion(unittest.TestCase):
                 self.assertEqual(0x02, flags_at(4 + dx, dy))
                 self.assertEqual(0x00, flags_at(6 + dx, dy))
 
+        # The bridge deck is dry, the next block has eight media triangles.
+        lod_start = mesh.MESH_HEADER_SIZE + after.mesh_LOD_data_offset
+        self.assertEqual(bytes.fromhex("00f0 fff0 00f0"), converted[lod_start:lod_start + 6])
+
+    def test_lod_media_fan_uses_each_triangle_in_row_major_blocks(self):
+        # Last block of a rectangular mesh catches row stride and edge errors.
+        terrain = bytearray(64 * 32 * mesh.SB_CELL_SIZE)
+        for x, y, bits in (
+            (62, 30, (0x80, 0x01)), (63, 30, (0x02, 0x04)),
+            (63, 31, (0x10, 0x08)), (62, 31, (0x40, 0x20)),
+        ):
+            at = (y * 64 + x) * mesh.SB_CELL_SIZE + mesh.CELL_FLAGS_OFFSET
+            for flag, expected in zip((0x08, 0x10), bits):
+                terrain[at] = flag | 0xE7  # unrelated flags must not leak into LOD
+                lod = meshrules.build_lod_data(2, 1, terrain)
+                self.assertEqual(bytes.fromhex("00f0") * 511 + bytes([expected, 0xF0]), lod)
+            terrain[at] = 0
+
     def test_media_height_is_written_into_every_cell(self):
         import struct
 

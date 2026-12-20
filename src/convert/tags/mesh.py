@@ -43,7 +43,7 @@ Tag references *inside* map-action parameter data (a `SOUND` or
 the palette's (`meshrules.remap_map_action_tags`). Terrain becomes a 2x2 block
 per TFL cell with heights blended between neighbouring points
 (documentation/notes/maps.md section 20), media coverage is copied verbatim, and the
-level-of-detail block is written as ``00f0`` words, as Loathing writes them
+level-of-detail block records the converted terrain’s media triangles
 (documentation/notes/maps.md section 27).
 """
 
@@ -357,7 +357,9 @@ def _convert_blocks(tfl, trailing, id_map, context):
         blocks["coverage"] = coverage
 
     # -- level of detail: must exist, and must match the new cell count ------
-    blocks["lod"] = meshrules.build_lod_data(tfl.submesh_width, tfl.submesh_height)
+    blocks["lod"] = meshrules.build_lod_data(
+        tfl.submesh_width, tfl.submesh_height, blocks["terrain"]
+    )
 
     return blocks, warnings
 

@@ -322,30 +322,36 @@ def _whole_cells(distance):
     return (distance + SB_CELL_WORLD_SIZE // 2) // SB_CELL_WORLD_SIZE * SB_CELL_WORLD_SIZE
 
 
-def build_lod_data(submesh_width, submesh_height):
-    """A Myth II mesh level-of-detail block, sized to the cell count.
+def build_lod_data(submesh_width, submesh_height, terrain=b""):
+    """Pack eight media triangles per 2x2 block of converted Myth II cells.
 
-    Every one of the 87 Myth II meshes surveyed -- 47 native campaign meshes and
-    40 from a community TFL port -- carries this block at exactly half a byte
-    per cell, and none has it empty, so it cannot simply be omitted.
-
-    It is one 16-bit word per four cells. Across 157 real Myth II meshes
-    (Bungie's 65, Magma's 92; 1.35 million words) **no word is zero**: the
-    second byte's high nibble is 0xF in 99.3% of them, the first byte 0x00 or
-    0xFF, and the low nibble holds flag bits (``00f0``, ``00ff``, ``00f1``,
-    ``00f4``, ...) whose meaning is not known. Up to 0.13 the converter wrote
-    zeros, and explosions left black, streaky ground; saving the same mesh in
-    Loathing with a trivial change cured it (Keep, Q7). Keep's before-and-after
-    pair of one converted mesh shows Loathing writing ``00f0`` in 5,892 of 6,400
-    words and ``fff0`` in the rest, with no height, water or model changed
-    (documentation/notes/maps.md section 27). So every word is written as ``00f0``, Loathing's
-    base value.
+    The high byte follows Mandrake v0.7.2, tools/m2-tag-dump/src/media_report.rs
+    (media_bits_from_cells). The low byte keeps Loathing's draw flags (§27 of
+    documentation/notes/maps.md), including when terrain could not be read.
     """
     columns, rows = cell_counts(submesh_width, submesh_height, formats.SB)
-    return LOD_BASE_WORD * ((columns * rows) // 4)
+    lod = bytearray(b"\x00\xf0") * (columns * rows // 4)
+    if not terrain:
+        return bytes(lod)
 
-
-LOD_BASE_WORD = b"\x00\xf0"
+    # Index each corner by its two triangle flags (0x08 and 0x10 in byte 4).
+    # The fan starts on the top-left diagonal and winds clockwise.
+    top_left = (0, 0x80, 0x01, 0x81)
+    top_right = (0, 0x02, 0x04, 0x06)
+    bottom_left = (0, 0x40, 0x20, 0x60)
+    bottom_right = (0, 0x10, 0x08, 0x18)
+    flags = terrain[CELL_FLAGS_OFFSET::SB_CELL_SIZE]
+    for y in range(0, rows, 2):
+        for x in range(0, columns, 2):
+            top = y * columns + x
+            bottom = top + columns
+            lod[y // 2 * columns + x] = (
+                top_left[(flags[top] >> 3) & 3]
+                | top_right[(flags[top + 1] >> 3) & 3]
+                | bottom_left[(flags[bottom] >> 3) & 3]
+                | bottom_right[(flags[bottom + 1] >> 3) & 3]
+            )
+    return bytes(lod)
 
 
 # A palette entry says which netgame types it appears in, one bit per type (the

@@ -13,7 +13,8 @@
   ground (§20); model markers moved from corner to centre anchor (§17, in
   [models.md](models.md)).
 - *Water*: the media coverage block is copied (§20).
-- *Level of detail*: written as `00f0` words, as Loathing does (§27). Keep
+- *Level of detail*: each word records eight media triangles above the
+  `f0` draw flags (§27). Keep
   confirmed on 0.16 that the black ground after explosions is gone.
 - *Map-action references*: sound and projectile ids inside parameters follow the
   ID map (§14, since 18 November).
@@ -744,12 +745,23 @@ mesh available (Bungie's 65, Magma - The Fallen Lords v1.9's 40, The Fallen
 Levels v2's 52: 1,353,472 words) **not one word is zero**. The second byte's
 high nibble is 0xF in 99.3%, the first byte 0x00 (92%) or 0xFF; Bungie's carry
 flag bits in the low nibble too (`00ff`, `00f1`, `00f2`, `00f4`, `00f8`).
-Loathing writes only the minimal `00f0`/`fff0`; which groups get `fff0` follows
-neither roughness nor water, and is not understood. Ours was the only all-zero
-LOD block in existence, and the glitch is a rendering one, so 0.14 writes `00f0`
-everywhere (`meshrules.build_lod_data`). Not yet confirmed in-game.
+Loathing wrote only `00f0` and `fff0` in the sample. Version 0.14 used
+`00f0` everywhere. Keep confirmed on 0.16 (Q7, 16 November) that the black
+ground after explosions was gone.
 
-> **Update:** confirmed. Keep's 0.16 tests (Q7, 16 November): every explosion shows a good ground ripple.
+The high byte records which triangles in a 2×2 block of Myth II cells have
+media. Each cell contributes two bits from its flags byte (masks `08` and
+`10`). Reading clockwise from the top left, the destination bit pairs in the
+high byte are (7, 0), (1, 2), (4, 3), (6, 5). The converter now computes
+these from the translated cells and keeps the low byte at `f0`.
+[Mandrake v0.7.2, media_bits_from_cells](https://github.com/bbeazley/mandrake/blob/v0.7.2/tools/m2-tag-dump/src/media_report.rs#L43-L53)
 
-If the glitch survives 0.14, the next suspects from the same pair are the
-recomputed normals and the water-vertex flag.
+Running Mandrake’s `m2-tag-dump media-report` on the converted stock
+`TAGS.GOR` found 19,189 mismatches before the change and zero after it
+(327,168 blocks on 33 maps with media). This checks agreement with the
+terrain flags. Ripples and reflections still need an in-game check.
+
+For the regression manifest, all 2,900 original tag hashes matched the
+published 0.23 campaign. Rebuilding only its LOD blocks from the converted
+terrain changed 43 mesh hashes. Mandrake reported zero mismatches across
+299,264 blocks on those 43 maps.

@@ -19,6 +19,15 @@ file by file.
 mythextract is not vendored or redistributed here. It is cloned into a
 git-ignored `reference/` directory for study only.
 
+The terrain LOD media bit layout in src/convert/meshrules.py follows
+media_bits_from_cells in tools/m2-tag-dump/src/media_report.rs from Mandrake.
+We also used its media-report command to check converted maps (§27 of
+documentation/notes/maps.md).
+
+    bbeazley/mandrake v0.7.2
+    https://github.com/bbeazley/mandrake/tree/v0.7.2
+    MIT License, Copyright (c) the myth2-sourceport contributors
+
 The mesh marker, marker-palette, and map-action structures in `src/mesh.py`
 (and the map-action parameter type table specifically) were additionally
 cross-checked against:
